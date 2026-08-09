@@ -8,6 +8,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+@font-face {
+  font-family: 'B Nazanin';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font-face@v1.0.0/fonts/BNazanin.woff2') format('woff2'),
+       url('https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font-face@v1.0.0/fonts/BNazanin.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font-face@v1.0.0/fonts/BNazanin.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'B Nazanin';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font-face@v1.0.0/fonts/BNazanin-Bold.woff2') format('woff2'),
+       url('https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font-face@v1.0.0/fonts/BNazanin-Bold.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font-face@v1.0.0/fonts/BNazanin-Bold.ttf') format('truetype');
+}
+
 /* =========================================================================
    PAM-PHC Self-Assessment — Single HTML File Stylesheet
    Design direction: "پرونده رسمی حکمرانی" — دفتر ثبت اداری/ممیزی سلامت
@@ -37,7 +56,7 @@
 
   --radius: 12px;
   --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 4px 16px -4px rgba(15,23,42,0.08);
-  --font-ui: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: 'B Nazanin', 'BNazanin', 'Vazirmatn', -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
   --font-code: 'JetBrains Mono', monospace;
 }
 
@@ -295,6 +314,101 @@ main { padding: 28px 0 60px; flex: 1; }
 .level-opt[data-score="5"][data-selected="true"] { background: #0f766e; }
 .curr-badge { font-family: var(--font-code); font-size: 11px; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 2px 8px; border-radius: 6px; }
 
+/* Smart Operational Recommendation Box */
+.recommendation-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 14px;
+  animation: fadeIn 0.25s ease-in-out;
+}
+.recommendation-box .rec-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 10px;
+}
+.recommendation-box .rec-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.recommendation-box .rec-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  color: #78350f;
+  line-height: 1.5;
+  background: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #fef3c7;
+}
+.recommendation-box .rec-step-num {
+  font-family: var(--font-code);
+  font-weight: 800;
+  font-size: 11px;
+  background: #d97706;
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Friendly Section Tip Callout Box (Compact & Concise) */
+.friendly-tip-box {
+  background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+  padding: 6px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  animation: fadeIn 0.2s ease-in-out;
+}
+.friendly-tip-box .tip-icon {
+  font-size: 13px;
+  line-height: 1;
+  flex-shrink: 0;
+  background: #ffffff;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid #e0f2fe;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.friendly-tip-box .tip-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.friendly-tip-box .tip-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0369a1;
+  margin: 0;
+  white-space: nowrap;
+}
+.friendly-tip-box .tip-desc {
+  font-size: 11px;
+  color: #334155;
+  line-height: 1.35;
+  margin: 0;
+}
+
 /* Modals & Toast */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,0.6);
@@ -330,10 +444,141 @@ main { padding: 28px 0 60px; flex: 1; }
 .compare-summary-card .sw { width: 12px; height: 12px; border-radius: 50%; }
 .chart-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 20px; }
 
+/* Executive Report Modal & Print Paper Styling */
+.modal-card.report-modal-card {
+  max-width: 960px;
+  width: 95%;
+  max-height: 92vh;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.report-modal-header {
+  padding: 12px 20px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.report-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  background: #f1f5f9;
+  flex: 1;
+}
+.report-paper {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  border-radius: 8px;
+  padding: 40px;
+  color: #0f172a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.report-official-head {
+  text-align: center;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+.report-official-head .emblem { font-size: 32px; margin-bottom: 4px; display: block; }
+.report-official-head h2 { font-size: 17px; font-weight: 800; margin: 4px 0; color: #0f172a; }
+.report-official-head h3 { font-size: 13px; font-weight: 700; margin: 0; color: #475569; }
+
+.report-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 20px;
+}
+.report-meta-item label { font-size: 11px; color: #64748b; font-weight: 600; display: block; margin-bottom: 2px; }
+.report-meta-item span { font-size: 13px; font-weight: 700; color: #0f172a; }
+
+.report-exec-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.report-exec-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: #ffffff;
+}
+.report-exec-card .lbl { font-size: 11px; color: #64748b; font-weight: 600; }
+.report-exec-card .val { font-size: 20px; font-family: var(--font-code); font-weight: 800; color: #0f172a; margin: 4px 0; }
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+  font-size: 12.5px;
+}
+.report-table th, .report-table td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+  text-align: right;
+}
+.report-table th { background: #f1f5f9; font-weight: 700; color: #1e293b; }
+
+.report-crit-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #fafafa;
+}
+.report-crit-card.critical { border-right: 4px solid #be123c; }
+
+.report-signatures {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid #cbd5e1;
+}
+.report-sign-box {
+  text-align: center;
+  width: 42%;
+}
+.report-sign-space {
+  height: 55px;
+  margin-top: 8px;
+  border-bottom: 1px dashed #94a3b8;
+}
+
 @media print {
-  .toolbar, .axis-nav, .btn-row, .modal-overlay { display: none !important; }
-  .component-body { display: block !important; }
-  body { background: #ffffff !important; color: #000000 !important; }
+  body > *:not(#reportModal) { display: none !important; }
+  .toolbar, .axis-nav, .site-header, .site-footer, #toast { display: none !important; }
+  .modal-overlay#reportModal {
+    position: absolute !important;
+    left: 0 !important; top: 0 !important;
+    width: 100% !important; height: auto !important;
+    background: none !important;
+    display: block !important; opacity: 1 !important; visibility: visible !important;
+  }
+  .modal-card.report-modal-card {
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-height: none !important;
+  }
+  .report-modal-header, .no-print { display: none !important; }
+  .report-modal-body { padding: 0 !important; background: none !important; overflow: visible !important; }
+  .report-paper { box-shadow: none !important; border: none !important; padding: 0 !important; }
+  body { background: #ffffff !important; color: #000000 !important; font-size: 11pt !important; }
+  .page-break { page-break-before: always; }
 }
 </style>
 </head>
@@ -346,7 +591,6 @@ main { padding: 28px 0 60px; flex: 1; }
     <div class="title-row">
       <h1 class="site-title">
         ابزار خودارزیابی عملکرد شبکه بهداشت و درمان
-        <small>خودارزیابی جامع و تک‌فایلی مبتنی بر شواهد سامانه‌ای و میدانی و تعیین سطوح استقرار شبکه بهداشت و درمان</small>
       </h1>
       <div class="header-meta">
         <div class="meta-field">
@@ -363,6 +607,13 @@ main { padding: 28px 0 60px; flex: 1; }
         </div>
       </div>
     </div>
+    <div class="friendly-tip-box" style="margin-top:10px;margin-bottom:0;background:rgba(255,255,255,0.9)">
+      <div class="tip-icon">👋</div>
+      <div class="tip-content">
+        <span class="tip-title">راهنمای شروع:</span>
+        <p class="tip-desc">نام شبکه و ارزیاب را وارد کنید و در طول ارزیابی با دکمه «💾 ذخیره» پیش‌نویس را ثبت فرمایید.</p>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -376,8 +627,7 @@ main { padding: 28px 0 60px; flex: 1; }
       <button class="btn ghost" id="btnExport">📥 خروجی JSON</button>
       <button class="btn ghost" id="btnImportTrigger">📤 ورودی JSON</button>
       <input type="file" id="jsonFileInput" accept=".json" style="display:none">
-      <button class="btn ghost" id="btnPrint">🖨️ چاپ گزارش</button>
-      <button class="btn gold" id="btnCompare">📊 مقایسه شبکه‌ها</button>
+      <button class="btn primary" id="btnPrint">📄 گزارش مدیریتی / چاپ</button>
     </div>
     <div class="overall-chip">
       <svg class="ring" id="toolbarRing" viewBox="0 0 36 36"></svg>
@@ -400,6 +650,14 @@ main { padding: 28px 0 60px; flex: 1; }
     <div class="section-head">
       <h2>داشبورد و نمای کلی عملکرد شبکه</h2>
       <p>امتیاز کلی به‌صورت وزنی بر مبنای کلیه معیارها و محورهای فعال ارزیابی عملکرد شبکه محاسبه می‌گردد.</p>
+    </div>
+
+    <div class="friendly-tip-box">
+      <div class="tip-icon">📊</div>
+      <div class="tip-content">
+        <span class="tip-title">داشبورد:</span>
+        <p class="tip-desc">نمایش خلاصه امتیاز کل وزنی، میزان پیشرفت تکمیل معیارها و مستندات ارزیابی شبکه.</p>
+      </div>
     </div>
 
     <div class="overview-grid">
@@ -448,7 +706,14 @@ main { padding: 28px 0 60px; flex: 1; }
 
     <!-- Axis Summary Grid -->
     <div style="margin-bottom:28px">
-      <h3 style="font-size:15px;margin:0 0 14px;font-weight:700">تفکیک عملکرد محورهای فعال ارزیابی</h3>
+      <h3 style="font-size:15px;margin:0 0 10px;font-weight:700">تفکیک عملکرد محورهای فعال ارزیابی</h3>
+      <div class="friendly-tip-box" style="margin-bottom:10px">
+        <div class="tip-icon">🧭</div>
+        <div class="tip-content">
+          <span class="tip-title">ورود به محورها:</span>
+          <p class="tip-desc">با کلیک روی هر کارت یا تب‌های بالایی، معیارهای تفصیلی همان محور را ارزیابی کنید.</p>
+        </div>
+      </div>
       <div class="axis-cards-grid" id="axisCardsGrid"></div>
     </div>
 
@@ -457,10 +722,19 @@ main { padding: 28px 0 60px; flex: 1; }
       <h3 style="font-size:15px;margin:0;font-weight:700">🔍 جستجو و فیلتر هوشمند معیارهای ارزیابی</h3>
       <p style="font-size:12px;color:var(--ink-soft);margin:4px 0 12px">جستجو در میان عنوان، کد معیار یا شواهد سامانه‌ای/میدانی</p>
       
+      <div class="friendly-tip-box" style="margin-bottom:10px;background:linear-gradient(135deg,#f1f5f9 0%,#e2e8f0 100%);border-color:#cbd5e1">
+        <div class="tip-icon">🔍</div>
+        <div class="tip-content">
+          <span class="tip-title" style="color:#334155">جستجو و فیلتر:</span>
+          <p class="tip-desc" style="color:#475569">فیلتر سریع معیارهای بدون امتیاز، حیاتی یا نیازمند ارتقا (امتیاز زیر ۳).</p>
+        </div>
+      </div>
+
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" id="filterBtnGroup">
         <button class="btn primary" data-filter="all">همه معیارها</button>
         <button class="btn" data-filter="unscored">امتیازدهی‌نشده</button>
         <button class="btn" data-filter="critical">معیارهای حیاتی (۵)</button>
+        <button class="btn" data-filter="weaknesses">💡 نقاط نیازمند ارتقا (امتیاز &lt; ۳)</button>
       </div>
 
       <div class="search-input-wrap">
@@ -473,9 +747,6 @@ main { padding: 28px 0 60px; flex: 1; }
 
   <!-- Axis Detail View -->
   <section id="viewAxis" style="display:none"></section>
-
-  <!-- Compare View -->
-  <section id="viewCompare" style="display:none"></section>
 
 </main>
 
@@ -498,6 +769,31 @@ main { padding: 28px 0 60px; flex: 1; }
       <button class="modal-close" id="btnCloseSaveLoad">✕</button>
     </div>
     <div class="modal-body" id="saveLoadBody"></div>
+  </div>
+</div>
+
+<!-- Executive Management Report Modal -->
+<div class="modal-overlay" id="reportModal">
+  <div class="modal-card report-modal-card">
+    <div class="report-modal-header no-print">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-weight:700;font-size:14px;color:var(--ink)">📄 پیش‌نمایش گزارش مدیریتی شبکه</span>
+        <select id="reportFilterSelect" style="font-family:var(--font-ui);font-size:12px;padding:4px 8px;border-radius:6px;border:1px solid var(--line)">
+          <option value="all">نمایش تمامی معیارها</option>
+          <option value="critical">فقط معیارهای حیاتی (۵)</option>
+          <option value="weaknesses">نقاط قابل بهبود (سطح &lt; ۳)</option>
+          <option value="scored">فقط معیارهای ارزیابی‌شده</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn primary" onclick="window.print()">🖨️ چاپ مستقیم / PDF</button>
+        <button class="btn gold" onclick="window.downloadReportHtml()">📥 دانلود فایل HTML</button>
+        <button class="modal-close" id="btnCloseReport">✕</button>
+      </div>
+    </div>
+    <div class="report-modal-body" id="reportModalBody">
+      <div class="report-paper" id="reportPaperArea"></div>
+    </div>
   </div>
 </div>
 
@@ -537,35 +833,45 @@ const AXES_META = [
   { id: "C", code: "ج", title: "نظام اطلاعات و بلوغ دیجیتال", weight: 13, status: "active" },
   { id: "F", code: "د", title: "سلامت جمعیت و عدالت در سلامت", weight: 13, status: "active" },
   { id: "D", code: "ه", title: "دسترسی به خدمات", weight: 16, status: "active" },
-  { id: "E", code: "و", title: "کیفیت، ایمنی و اثربخشی خدمات", weight: 16, status: "soon" },
-  { id: "G", code: "ز", title: "پاسخگویی اجتماعی و مردم‌محوری", weight: 8, status: "soon" },
-  { id: "H", code: "ح", title: "تاب‌آوری و مدیریت خطر", weight: 7, status: "soon" }
+  { id: "E", code: "و", title: "کیفیت، ایمنی و اثربخشی خدمات", weight: 16, status: "active" },
+  { id: "G", code: "ز", title: "پاسخگویی اجتماعی و مردم‌محوری", weight: 8, status: "active" },
+  { id: "H", code: "ح", title: "تاب‌آوری و مدیریت خطر", weight: 7, status: "active" }
 ];
 
-const CRITICAL_CRITERIA_CODES = ["الف5-1", "الف6-3", "ه1-1", "ه1-5", "ه3-4"];
+const CRITICAL_CRITERIA_CODES = ["الف1-1", "الف2-1", "الف6-3", "د1-1", "ه1-1", "ه1-5", "و1-1", "ح1-1"];
 
-// Axes Data
+/* Axis A */
 const AXIS_A = {
   id: "A", code: "الف", title: "حکمرانی و رهبری",
-  goal: "اطمینان از حکمرانی شفاف و پاسخگو، اتکا به داده‌های معتبر، تصمیم‌گیری پایش‌شده و تخصیص بهینه منابع.",
+  goal: "اطمینان از اینکه شبکه بهداشت دارای حکمرانی شفاف و پاسخگو است و با اتکا به داده‌های معتبر تصمیم می‌گیرد؛ تصمیمات را پایش و پیگیری می‌کند و این چرخه به تغییرات قابل ردیابی در برنامه، تخصیص منابع و کیفیت/دسترسی خدمات منجر می‌شود.",
   components: [
     {
       id: "A1", code: "الف1", title: "برنامه‌ریزی",
       criteria: [
         {
-          id: "A1-1", code: "الف1-1", title: "ساختار حکمرانی رسمی، مصوب، به‌روز و متناسب با مأموریت و خدمات در شبکه برقرار است.",
+          id: "A1-1", code: "الف1-1",
+          title: "ساختار حکمرانی رسمی، مصوب، به‌روز و متناسب با مأموریت و خدمات در شبکه برقرار است و اجرا می‌شود.",
           evidences: [
-            { code: "الف1-1-1", type: "system", text: "تصویر سند نمودار سازمانی (چارت) مصوب شبکه با ابلاغ دانشگاه" },
-            { code: "الف1-1-2", type: "system", text: "سند تشریح سطوح اختیار، مسئولیت‌ها و فرآیند تصویب تصمیمات" },
-            { code: "الف1-1-3", type: "system", text: "شرح وظایف مدون و مصوب مدیر، معاون و مسئولان واحدها" },
-            { code: "الف1-1-4", type: "field", text: "انطباق فعالیت‌های جاری کارکنان با شرح وظایف ابلاغی در مصاحبه میدانی" }
+            { code: "الف1-1-1", type: "system", text: "تصویر سند نمودار سازمانی (چارت) مصوب شبکه دارای تاریخ ابلاغ و امضای معاونت بهداشتی دانشگاه" },
+            { code: "الف1-1-2", type: "system", text: "سند مکتوب تشریح سطوح اختیار، مسئولیت‌ها و فرآیند تصویب و ابلاغ تصمیمات در شبکه" },
+            { code: "الف1-1-3", type: "system", text: "شرح وظایف مدون و مصوبِ مدیر شبکه، معاون، مسئولان واحدهای فنی/ستادی و اعضای اصلی کمیته‌ها" },
+            { code: "الف1-1-4", type: "system", text: "ابلاغ رسمی اعضا و دبیران کمیته‌های قانونی و ساختاری شبکه (مانند کمیته پایش، سلامت خانواده و سایر کمیته‌ها)" },
+            { code: "الف1-1-5", type: "system", text: "صورتجلسات، مصوبات و شواهد پیگیری مصوبات در کمیته‌های کلیدی شبکه در سال گذشته (حداقل ۳ نمونه صورتجلسه فعال)" },
+            { code: "الف1-1-6", type: "field", text: "شواهد فیزیکی و نتایج مصاحبه با کارکنان ستادی، انطباق فعالیت‌های جاری آنها را با شرح وظایف ابلاغی تأیید می‌کند." },
+            { code: "الف1-1-7", type: "field", text: "کارکنان ستادی در مصاحبه‌های انجام‌شده، از سلسله‌مراتب تصمیم‌گیری و مسیرهای گزارش‌دهی در شبکه آگاهی کامل دارند." }
           ]
         },
         {
-          id: "A1-2", code: "الف1-2", title: "خط‌مشی‌ها، آیین‌نامه‌ها و دستورالعمل‌های ابلاغی به‌صورت نظام‌مند مدیریت می‌شوند.",
+          id: "A1-2", code: "الف1-2",
+          title: "خط‌مشی‌ها، آیین‌نامه‌ها و دستورالعمل‌های ابلاغی و داخلی به‌صورت نظام‌مند مدیریت می‌شوند.",
           evidences: [
-            { code: "الف1-2-1", type: "system", text: "فهرست مدون آخرین نسخه‌های خط‌مشی‌ها و دستورالعمل‌های فنی" },
-            { code: "الف1-2-2", type: "field", text: "دسترسی کارکنان مراکز و خانه‌های بهداشت به آخرین نسخه‌های ابلاغی" }
+            { code: "الف1-2-1", type: "system", text: "دستورالعمل یا شیوه‌نامه داخلیِ مدیریت مستندات (نحوه نگارش، کدگذاری، تصویب، ابلاغ و بایگانی خط‌مشی‌ها)" },
+            { code: "الف1-2-2", type: "system", text: "فهرست مدون آخرین نسخه‌های خط‌مشی‌ها و دستورالعمل‌های مدیریتی و فنی ابلاغ‌شده به شبکه" },
+            { code: "الف1-2-3", type: "system", text: "شماره و تاریخ نامه‌های اتوماسیون یا تصاویر وصول ابلاغ خط‌مشی‌های کلان به واحدهای تحت پوشش" },
+            { code: "الف1-2-4", type: "system", text: "فهرست حاضرین، زمان و مکان جلسات توجیهی و فایل‌های آموزشی ارائه‌شده" },
+            { code: "الف1-2-5", type: "field", text: "کارکنان مراکز و خانه‌های بهداشت به آخرین نسخه دستورالعمل‌های فنی مرتبط با وظایف خود دسترسی دارند." },
+            { code: "الف1-2-6", type: "field", text: "کارکنان مراکز و خانه‌های بهداشت، در مصاحبه نمونه‌ای، از محتوای دستورالعمل‌های فنی مرتبط با وظایف خود آگاهی دارند." },
+            { code: "الف1-2-7", type: "field", text: "کارکنان مراکز و خانه‌های بهداشت، در بررسی‌های نمونه‌ای، مطابق دستورالعمل‌های فنی مرتبط عمل می‌کنند." }
           ]
         }
       ]
@@ -574,17 +880,170 @@ const AXIS_A = {
       id: "A2", code: "الف2", title: "تصمیم‌گیری",
       criteria: [
         {
-          id: "A2-1", code: "الف2-1", title: "جلسات مدیریت عملکرد شبکه به‌صورت منظم، نظام‌مند و مستند برگزار می‌شود.",
+          id: "A2-1", code: "الف2-1",
+          title: "جلسات مدیریت عملکرد شبکه به‌صورت منظم، نظام‌مند و مستند برگزار می‌شود.",
           evidences: [
-            { code: "الف2-1-1", type: "system", text: "تقویم جلسات دوره‌ای تحلیل عملکرد یک‌سال گذشته و صورتجلسات مصوب" },
-            { code: "الف2-1-2", type: "field", text: "روند تصمیم‌گیری مبتنی بر شواهد و پیگیری مصوبات در بازدید میدانی" }
+            { code: "الف2-1-1", type: "system", text: "تقویم جلسات دوره‌ای تحلیل عملکرد (شورای کارشناسی/کمیته پایش و نظارت) یک‌سال گذشته همراه دستور کار، زمان و مکان" },
+            { code: "الف2-1-2", type: "system", text: "متن مصوبات مرتبط با نتایج شاخص‌های کلیدی عملکردی و برنامه‌ای و ذکر نتایجی که منتج به این مصوبات شد" },
+            { code: "الف2-1-3", type: "system", text: "سه نمونه از صورتجلسات دارای مصوبات مشخص شامل دستور کار، خلاصه مذاکرات، مصوبات، مسئول اقدام و زمان‌بندی اجرا" },
+            { code: "الف2-1-4", type: "system", text: "گزارش فهرستی/جدولی مصوبات یک‌سال گذشته، مسئول اجرا، موعد انجام، وضعیت اجرا، درصد پیشرفت و موانع یا علل عدم اجرا" },
+            { code: "الف2-1-5", type: "system", text: "فهرست اقدامات اجرایی، مکاتبات، ابلاغ‌ها و پیگیری‌های انجام‌شده برای اجرای مصوبات در واحدهای ستادی و محیطی ذی‌ربط" },
+            { code: "الف2-1-6", type: "field", text: "روند تصمیم‌گیری مبتنی بر شواهد در جلسات، همانند نمونه‌های بارگذاری‌شده، انطباق دارد." },
+            { code: "الف2-1-7", type: "field", text: "نحوه پیگیری و اجرای مصوبات با مستندات انطباق دارد." }
           ]
         },
         {
-          id: "A2-2", code: "الف2-2", title: "تصمیمات کلان شبکه مبتنی بر تحلیل جامع داده‌ها و نیازسنجی‌های منطقه‌ای اتخاذ می‌شود.",
+          id: "A2-2", code: "الف2-2",
+          title: "تصمیمات کلان شبکه مبتنی بر تحلیل جامع داده‌ها و نیازسنجی‌های منطقه‌ای اتخاذ می‌شود.",
           evidences: [
-            { code: "الف2-2-1", type: "system", text: "گزارش جامع تحلیل وضعیت، نیم‌رخ سلامت شهرستان و اولویت‌بندی" },
-            { code: "الف2-2-2", type: "field", text: "آگاهی مدیران و مسئولان از مبنای داده‌ای تصمیمات کلان" }
+            { code: "الف2-2-1", type: "system", text: "گزارش جامع تحلیل وضعیت شامل داده‌های جمعیتی، عملکردی (سامانه‌ها)، مالی و نتایج رضایتمندی ذی‌نفعان" },
+            { code: "الف2-2-2", type: "system", text: "مستندات نیازسنجی منطقه، نیم‌رخ سلامت شهرستان و اولویت‌بندی مشکلات و مداخلات" },
+            { code: "الف2-2-3", type: "system", text: "برنامه عملیاتی سالیانه شبکه (همسو با برنامه‌های ملی) با اهداف و فعالیت‌های مرتبط با نتایج تحلیل داده‌ها" },
+            { code: "الف2-2-4", type: "system", text: "داشبوردها، خروجی سامانه‌ها یا گزارش‌های تحلیلی مورد استفاده مدیران" },
+            { code: "الف2-2-5", type: "system", text: "مستندات ارتباط تخصیص منابع (بودجه، نیروی انسانی، تجهیزات) یا انتخاب پروژه‌ها با اولویت‌ها و ریسک‌های شناسایی‌شده" },
+            { code: "الف2-2-6", type: "field", text: "مدیران و مسئولان ذی‌ربط، در مصاحبه نمونه‌ای، مبنای داده‌ای و تحلیلی اولویت‌ها و تصمیمات کلان شبکه را بیان می‌کنند." },
+            { code: "الف2-2-7", type: "field", text: "در نمونه‌های منتخب، میان مسئله شناسایی‌شده، داده‌های تحلیلی، تصمیم اتخاذشده و فعالیت‌های اجرایی انطباق وجود دارد." }
+          ]
+        },
+        {
+          id: "A2-3", code: "الف2-3",
+          title: "چالش‌ها و موانع مدیریتی که اجرای برنامه‌ها و اهداف شبکه را مختل می‌کنند (ریسک‌های مدیریتی)، شناسایی، اولویت‌بندی و کنترل می‌شوند.",
+          evidences: [
+            { code: "الف2-3-1", type: "system", text: "روش، دستورالعمل یا سازوکار شناسایی، تحلیل، اولویت‌بندی، پاسخ و پایش چالش‌ها و موانع مدیریتی (ریسک‌های اجرایی)" },
+            { code: "الف2-3-2", type: "system", text: "فهرست چالش‌ها و موانع مهم مدیریتی شبکه در سال گذشته، همراه شرح مشکل، پیامد احتمالی، میزان اهمیت و اولویت رسیدگی" },
+            { code: "الف2-3-3", type: "system", text: "مستندات اقدامات انجام‌شده برای رفع/کاهش چالش‌ها، شامل مسئول اجرا، زمان‌بندی، وضعیت پیشرفت، نتایج و موانع باقی‌مانده" },
+            { code: "الف2-3-4", type: "field", text: "مسیر رسیدگی به چالش‌های مهم، از شناسایی تا بررسی، تصمیم‌گیری، اقدام، پیگیری و اصلاح احتمالی، قابل ردیابی و مستند است." },
+            { code: "الف2-3-5", type: "field", text: "زنجیره «ریسک شناسایی‌شده ← تحلیل و اولویت‌بندی ← تصمیم/اقدام کنترلی ← پیگیری و اصلاح» قابل ردیابی است." }
+          ]
+        },
+        {
+          id: "A2-4", code: "الف2-4",
+          title: "تصمیمات مدیریتی به تغییرات قابل ردیابی در برنامه‌ها و بهبود عملکرد منتج می‌شود.",
+          evidences: [
+            { code: "الف2-4-1", type: "system", text: "گزارش تغییرات ایجادشده در برنامه‌ها، بودجه، نحوه ارائه خدمات یا فرآیندها در نتیجه مستقیم تصمیمات مدیریتی (ردپای تصمیم)" },
+            { code: "الف2-4-2", type: "system", text: "صورتجلسات یا مؤیّد اصلاح تصمیمات بر اساس بازخوردهای اجرایی" },
+            { code: "الف2-4-3", type: "system", text: "پیوست‌های تحلیلی و مستندات بازنگری/اصلاح/اقدامات تکمیلی برای تصمیمات کم‌اثر، اجرانشده یا دارای پیامدهای پیش‌بینی‌نشده" },
+            { code: "الف2-4-4", type: "field", text: "در نمونه‌های منتخب، اقدامات انجام‌شده و گزارش‌های عملکردی ارائه‌شده در سامانه با واقعیت عملکرد انطباق دارد." },
+            { code: "الف2-4-5", type: "field", text: "زنجیره «مسئله ← داده و ریسک ← تصمیم مدیریتی ← اقدام اجرایی ← تغییر ← پیامد» قابل مشاهده و ردیابی است." },
+            { code: "الف2-4-6", type: "field", text: "در نمونه‌های منتخب، اقدامات انجام‌شده منتج به بهبود عملکرد شده است." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "A3", code: "الف3", title: "نظام پایش و پاسخگویی عملکردی",
+      criteria: [
+        {
+          id: "A3-1", code: "الف3-1",
+          title: "ساختار پاسخگویی عملکردی با تعیین نقش‌ها برای پایش شاخص‌ها، تعریف اقدام اصلاحی، اجرا و گزارش‌دهی مشخص شده است.",
+          evidences: [
+            { code: "الف3-1-1", type: "system", text: "فهرست شاخص‌های عملکردی مورد پایش شبکه همراه با واحد و نام مسئول جمع‌آوری، تحلیل و گزارش‌دهی هر شاخص" },
+            { code: "الف3-1-2", type: "system", text: "گزارش تحلیل شاخص‌های عملکردی و برنامه‌ای یک‌سال گذشته" },
+            { code: "الف3-1-3", type: "system", text: "برنامه یا گزارش اقدامات اصلاحی مرتبط با انحراف‌های شناسایی‌شده از نتایج شاخص‌ها، شامل شرح اقدام، مسئول اجرا و زمان‌بندی" },
+            { code: "الف3-1-4", type: "system", text: "گزارش پیشرفت اجرای اقدامات اصلاحی و نتایج حاصل از آنها" },
+            { code: "الف3-1-5", type: "system", text: "فهرست اقدامات، مکاتبات و پیگیری‌های اجرایی برای تصمیمات و مصوبات به واحدها و سطوح محیطی ذی‌ربط" },
+            { code: "الف3-1-6", type: "field", text: "در نمونه‌های منتخب، اقدامات انجام‌شده و گزارش‌های عملکردی ارائه‌شده در سامانه با واقعیت عملکرد انطباق دارد." }
+          ]
+        },
+        {
+          id: "A3-2", code: "الف3-2",
+          title: "پایبندی مدیران مراکز تابعه به سیاست‌ها و تصمیمات کلان به‌صورت مستند ارزیابی می‌شود و در صورت نیاز، اقدام اصلاحی به‌عمل می‌آید.",
+          evidences: [
+            { code: "الف3-2-1", type: "system", text: "شیوه‌نامه ارزیابی سطح آگاهی و انطباق عملکرد مدیران مراکز تابعه با سیاست‌ها، برنامه‌ها، تصمیمات کلان و دستورالعمل‌های ابلاغی" },
+            { code: "الف3-2-2", type: "system", text: "نتایج ارزیابی و بازخورد به مدیران درباره تسلط و پایبندی آنها به سیاست‌ها، برنامه‌ها و دستورالعمل‌های ابلاغی" },
+            { code: "الف3-2-3", type: "system", text: "مستندات بازخوردها در ارزیابی همسویی مدیران با سیاست‌ها، برنامه‌ها و تصمیمات کلان" },
+            { code: "الف3-2-4", type: "system", text: "گزارش ارزیابی مجدد یا مستندات بررسی اثربخشی اقدامات و بازخوردهای صورت‌پذیرفته در همسویی مدیران" },
+            { code: "الف3-2-5", type: "field", text: "بین نتایج ارزیابی سطح آگاهی، اقدامات آموزشی/تبیینی انجام‌شده و میزان آگاهی مدیران مراکز منتخب انطباق وجود دارد." },
+            { code: "الف3-2-6", type: "field", text: "مدیران مراکز منتخب منطبق بر سیاست‌ها، برنامه‌ها و تصمیمات کلان و دستورالعمل‌های ابلاغی عمل می‌کنند." }
+          ]
+        },
+        {
+          id: "A3-3", code: "الف3-3",
+          title: "تصمیمات مدیران به تغییرات قابل ردیابی در برنامه‌ها، منابع یا فرآیندهای شبکه منجر شده‌اند.",
+          evidences: [
+            { code: "الف3-3-1", type: "system", text: "فهرست تصمیمات مدیریتی یک‌ساله که با هدف ایجاد تغییر و بهبود کیفیت و کارایی اخذ شده است" },
+            { code: "الف3-3-2", type: "system", text: "گزارش تحلیلی اثربخشی تصمیمات مدیران در بازه زمانی یک‌ساله" },
+            { code: "الف3-3-3", type: "system", text: "گزارش تغییرات حاصل از بازنگری نیروی انسانی، بودجه، تجهیزات و سایر منابع در نتیجه تصمیم مدیریتی یا برنامه‌های عملیاتی" },
+            { code: "الف3-3-4", type: "system", text: "گزارش ارزیابی مجدد یا مستندات بررسی اثربخشی اقدامات و بازخوردهای صورت‌پذیرفته" },
+            { code: "الف3-3-5", type: "field", text: "زنجیره تصمیم تا تغییر واقعی در واحدها و فرآیندهای اجرایی و پیامدها مشهود بوده و قابلیت ردیابی واضح دارد." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "A4", code: "الف4", title: "مشارکت ذی‌نفعان در سیاست‌گذاری و برنامه‌ریزی",
+      criteria: [
+        {
+          id: "A4-1", code: "الف4-1",
+          title: "نمایندگان جامعه، شوراهای محلی و سایر ذی‌نفعان کلیدی در فرآیندهای تدوین سیاست، اصلاح برنامه یا اولویت‌بندی منابع مشارکت داشته‌اند.",
+          evidences: [
+            { code: "الف4-1-1", type: "system", text: "فهرست ذی‌نفعان کلیدی شناسایی‌شده بر اساس مدل‌های علمی شناسایی ذی‌نفعان (نیاز به ذکر نام افراد نیست)" },
+            { code: "الف4-1-2", type: "system", text: "شیوه‌نامه یا فرآیند مصوب دریافت، ثبت، بررسی و پاسخگویی به بازخورد ذی‌نفعان" },
+            { code: "الف4-1-3", type: "system", text: "مستند معرفی مسیرهای دریافت بازخورد شامل مکاتبات، فرم‌ها، سامانه‌ها، شماره تماس یا سایر روش‌های اعلام‌شده" },
+            { code: "الف4-1-4", type: "system", text: "ابلاغ، دعوت‌نامه یا مستندات انتخاب نمایندگان جامعه، شوراهای محلی یا سایر ذی‌نفعان کلیدی" },
+            { code: "الف4-1-5", type: "system", text: "فهرست اعضا و حاضرین جلسات مرتبط با تدوین سیاست، اصلاح برنامه یا اولویت‌بندی منابع" },
+            { code: "الف4-1-6", type: "system", text: "دستور جلسات حاکمیتی و هم‌اندیشی با ذی‌نفعان، صورتجلسات و پیشنهادها/بازخوردهای ثبت‌شده" },
+            { code: "الف4-1-7", type: "system", text: "مستندات انعکاس و استفاده از نظرات، پیشنهادات و بازخوردهای ذی‌نفعان در سیاست‌ها یا برنامه‌های عملیاتی" },
+            { code: "الف4-1-8", type: "field", text: "مردم، شوراهای محلی و ذی‌نفعان منتخب از مسیرهای ارائه بازخورد به شبکه آگاهی دارند و سازوکارهای اعلام‌شده در دسترس است." },
+            { code: "الف4-1-9", type: "field", text: "نمایندگان جامعه و شوراهای محلی، نقش خود را در تصمیم‌گیری‌های شبکه بیان می‌کنند و اظهارات آنان با مستندات انطباق دارد." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "A5", code: "الف5", title: "حاکمیت داده",
+      criteria: [
+        {
+          id: "A5-1", code: "الف5-1",
+          title: "سیاست‌ها و رویه‌های مدون حاکمیت داده تدوین، تصویب و ابلاغ شده است.",
+          evidences: [
+            { code: "الف5-1-1", type: "system", text: "سیاست‌ها، رویه‌ها یا شیوه‌نامه‌های مصوب حاکمیت داده شامل کیفیت، امنیت، محرمانگی، نگهداشت، دسترسی و اشتراک‌گذاری داده‌ها" },
+            { code: "الف5-1-2", type: "system", text: "ابلاغ مسئولیت واحدها و افراد در ثبت، کنترل، نگهداشت و حفاظت از داده‌ها" },
+            { code: "الف5-1-3", type: "field", text: "کارکنان از مسئولیت‌ها و الزامات حاکمیت داده آگاهی دارند و نحوه دسترسی، نگهداشت و حفاظت از داده‌ها با مستندات ابلاغی انطباق دارد." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "A6", code: "الف6", title: "مدیریت مالی و تدارکات",
+      criteria: [
+        {
+          id: "A6-1", code: "الف6-1",
+          title: "منابع مالی ابلاغی و در دسترس، متناسب با اولویت‌های خدمت مدیریت شده و کمبودها و انحراف‌های مهم پیگیری و اصلاح می‌شود.",
+          evidences: [
+            { code: "الف6-1-1", type: "system", text: "روش یا سازوکار مستند شبکه برای تعیین اولویت هزینه‌کرد منابع تخصیصی" },
+            { code: "الف6-1-2", type: "system", text: "مستندات تخصیص بودجه به واحدهای تابعه، شامل فرمول‌های توزیع، بار خدمت، جمعیت هدف و سطح محرومیت" },
+            { code: "الف6-1-3", type: "system", text: "یک نمونه مستند از تصمیمات یا اقدامات شبکه برای استفاده بهتر از منابع یا رفع یک کمبود مهم" },
+            { code: "الف6-1-4", type: "system", text: "گزارش پایش و کنترل منظم هزینه‌ها در مقایسه با بودجه مصوب (فصلی)" },
+            { code: "الف6-1-5", type: "system", text: "مستندات اقدامات اصلاحی انجام‌شده در پاسخ به انحرافات بودجه‌ای در طول یک‌سال گذشته (حداقل دو نوبت)" },
+            { code: "الف6-1-6", type: "field", text: "مبنای داده‌ای و تحلیلی تخصیص بودجه و فرآیند پایش هزینه‌ها با عملکرد واقعی انطباق دارد." }
+          ]
+        },
+        {
+          id: "A6-2", code: "الف6-2",
+          title: "مدیریت کارامد و شفاف اموال به‌نحوی است که صیانت از دارایی‌ها و اموال شبکه را تضمین می‌کند.",
+          evidences: [
+            { code: "الف6-2-1", type: "system", text: "فرایند مدیریت اموال و صیانت از دارایی‌های شبکه" },
+            { code: "الف6-2-2", type: "system", text: "فهرست و سوابق آموزش‌های دوره‌ای کارکنان مرتبط با حفظ، نگهداری و بهره‌برداری صحیح از تجهیزات کلیدی" },
+            { code: "الف6-2-3", type: "system", text: "شواهدی از اجرای برنامه نگهداری پیشگیرانه و اقدامات کاهش‌دهنده خرابی یا بهبود کاربری تجهیزات کلیدی" },
+            { code: "الف6-2-4", type: "system", text: "گزارش‌های بازرسی‌های دوره‌ای از وضعیت نگهداری و نحوه استفاده از اموال، تجهیزات و تأسیسات (فصلی)" },
+            { code: "الف6-2-5", type: "field", text: "سامانه یا دفتر ثبت و تحویل اموال سرمایه‌ای شبکه، به‌روز، مستند و قابل ردیابی است." },
+            { code: "الف6-2-6", type: "field", text: "تولیت، مسئولیت نگهداری و پاسخگویی درباره تمامی تجهیزات و اموال، در سطح ستاد و واحدهای تابعه، شفاف و قابل ردیابی است." }
+          ]
+        },
+        {
+          id: "A6-3", code: "الف6-3",
+          title: "مدیریت کارامد و شفاف تأمین و تدارکات به‌نحوی است که پایداری ارائه خدمات کلیدی را تضمین می‌کند.",
+          evidences: [
+            { code: "الف6-3-1", type: "system", text: "دستورالعمل یا مستندات فرآیند خرید کالا و خدمات با تأکید بر شفافیت، مستندسازی و انطباق با مقررات مالی و معاملاتی" },
+            { code: "الف6-3-2", type: "system", text: "گزارش معیارها و فرایند خرید اقلام سرمایه‌ای (کمیته خرید)" },
+            { code: "الف6-3-3", type: "system", text: "شواهد شناسایی اقلام دارای سوابق کمبود و گزارش اقدامات پیشگیرانه و تعیین ذخیره راهبردی در اقلام حیاتی" },
+            { code: "الف6-3-4", type: "system", text: "فهرست سطح ذخیره اقلام راهبردی به‌صورت «روزهای پوشش خدمت» برای هر قلم حیاتی" },
+            { code: "الف6-3-5", type: "system", text: "دستورالعمل مصوب انبار؛ فهرست اقلام حیاتی؛ سطح حداقل، حداکثر و نقطه سفارش" },
+            { code: "الف6-3-6", type: "system", text: "سوابق گزارش اقلام بدون گردش، گزارش موجودی بیش از سقف، صورتجلسات تصمیم‌گیری برای انتقال/مصرف/عودت" },
+            { code: "الف6-3-7", type: "system", text: "گزارش خلاصه انبارگردانی سالیانه و مستندات مغایرت‌ها و تحلیل علل آنها" },
+            { code: "الف6-3-8", type: "field", text: "انبارها از شرایط فیزیکی مناسب و ایمن، نگهداری و پیشگیری از آسیب، آلودگی، سرقت، حریق، انقضا و اختلال برخوردار است." },
+            { code: "الف6-3-9", type: "field", text: "بر اساس نمونه‌گیری میدانی، مدیریت تدارکات شبکه پایداری ارائه خدمات کلیدی را تضمین می‌کند." }
           ]
         }
       ]
@@ -592,18 +1051,69 @@ const AXIS_A = {
   ]
 };
 
+/* Axis B */
 const AXIS_B = {
   id: "B", code: "ب", title: "بهره‌وری و عملکرد نیروی انسانی",
-  goal: "مدیریت نظام‌مند منابع انسانی، توزیع هوشمندانه، توانمندسازی و انگیزش برای ارتقای کیفیت خدمت.",
+  goal: "اطمینان از مدیریت نظام‌مند منابع انسانی در شبکه، از طریق برنامه‌ریزی و توزیع هوشمندانه کارکنان متناسب با نیازهای منطقه، استقرار نظام جامع توانمندسازی و انگیزش برای ارتقای عملکرد، و حفظ ایمنی و سلامت محیط کار.",
   components: [
     {
       id: "B1", code: "ب1", title: "به‌کارگیری و چینش کارکنان",
       criteria: [
         {
-          id: "B1-1", code: "ب1-1", title: "نیازسنجی کمی و کیفی و احراز صلاحیت حرفه‌ای کارکنان انجام می‌شود.",
+          id: "B1-1", code: "ب1-1",
+          title: "نیازسنجی کمی و کیفی و احراز صلاحیت حرفه‌ای کارکنان مبتنی بر بار خدمت، جمعیت تحت پوشش و سطح محرومیت انجام می‌شود.",
           evidences: [
-            { code: "ب1-1-1", type: "system", text: "نیازسنجی نیروی انسانی مبتنی بر بار خدمت و جمعیت تحت پوشش" },
-            { code: "ب1-1-2", type: "field", text: "توزیع نیروی انسانی مطابق ضوابط ابلاغی و صلاحیت در مراکز" }
+            { code: "ب1-1-1", type: "system", text: "نیازسنجی نیروی انسانی مبتنی بر بار خدمت، جمعیت تحت پوشش و سطح محرومیت/برخورداری منطقه، بر اساس آخرین شاخص‌ها" },
+            { code: "ب1-1-2", type: "system", text: "مستنداتِ فرآیندِ سنجش و احراز صلاحیت متقاضیان پیش از به‌کارگیری در جایگاه‌های کلیدی" },
+            { code: "ب1-1-3", type: "system", text: "سوابق تطبیق مدارک و مهارت‌های تخصصی و احراز صلاحیت کارکنان" },
+            { code: "ب1-1-4", type: "field", text: "توزیع نیروی انسانی در مراکز و پایگاه‌ها مطابق برنامه نیازسنجی و ضوابط ابلاغی انجام می‌شود." }
+          ]
+        },
+        {
+          id: "B1-2", code: "ب1-2",
+          title: "چینش و توزیع هوشمندانه کارکنان بر اساس تحلیل بار خدمت/جمعیت و سطح محرومیت، همگام با تبیین شرح وظایف، مدیریت می‌گردد.",
+          evidences: [
+            { code: "ب1-2-1", type: "system", text: "مستندات طرح توزیع و چینش نیروی انسانی مبتنی بر برنامه نیازسنجی و اولویت‌های شبکه" },
+            { code: "ب1-2-2", type: "system", text: "مستندات توزیع نیروی انسانی در مراکز و پایگاه‌ها مطابق برنامه نیازسنجی و ضوابط ابلاغی" },
+            { code: "ب1-2-3", type: "system", text: "مستندات شناسایی ناترازی‌های عملکردی (کمبود یا مازاد) و اقدامات اصلاحی برای بهینه‌سازی چینش نیروی انسانی" },
+            { code: "ب1-2-4", type: "system", text: "شرح وظایف مکتوب، به‌روز و ابلاغ‌شده به کارکنان شبکه متناسب با عناوین شغلی" },
+            { code: "ب1-2-5", type: "field", text: "انتصاب و به‌کارگیری نیروی انسانی در مراکز و پایگاه‌ها، بر اساس تطبیق دقیق شاخص‌های صلاحیت حرفه‌ای با ضوابط و موازین ابلاغی است." },
+            { code: "ب1-2-6", type: "field", text: "کارکنان از شرح وظایف خود آگاهی دارند و بر اساس آن عمل می‌کنند." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "B2", code: "ب2", title: "توسعه، نگهداشت و عملکرد کارکنان",
+      criteria: [
+        {
+          id: "B2-1", code: "ب2-1",
+          title: "توانمندسازی، نگهداشت، انگیزش و ارتقاء کارکنان، همراه با استقرار سازوکارهای جانشین‌پروری، به‌صورت نظام‌مند مدیریت می‌شود.",
+          evidences: [
+            { code: "ب2-1-1", type: "system", text: "نیازسنجی آموزشی سالیانه، مبتنی بر نیازهای اعلامی کارکنان و اولویت‌های شبکه" },
+            { code: "ب2-1-2", type: "system", text: "تقویم آموزشی سالانه شبکه، مصوب کمیته آموزش و توانمندسازی، به همراه گزارش اجرای دوره‌ها" },
+            { code: "ب2-1-3", type: "system", text: "شیوه‌نامه یا دستورالعمل داخلی مصوب شبکه برای اقدامات انگیزشی، تقدیر و انتخاب کارکنان نمونه" },
+            { code: "ب2-1-4", type: "system", text: "گزارش تحلیلی سنجش سالانه رضایت کارکنان، به تفکیک گروه شغلی و محل خدمت" },
+            { code: "ب2-1-5", type: "system", text: "سازوکار رسمی دریافت و ثبت نظرات، شکایات و پیشنهادهای کارکنان، به همراه سوابق بررسی" },
+            { code: "ب2-1-6", type: "system", text: "نمونه‌ای از نتایج ارزشیابی عملکرد کارکنان و مستندات اقدامات اصلاحی یا توسعه‌ای" },
+            { code: "ب2-1-7", type: "system", text: "گزارش تحلیلی روند شاخص‌های کلیدی نیروی انسانی، شامل نرخ جابه‌جایی درخواستی و استعفا" },
+            { code: "ب2-1-8", type: "system", text: "برنامه جانشین‌پروری شبکه، شامل مشاغل کلیدی، معیارهای انتخاب جانشینان و سوابق" },
+            { code: "ب2-1-9", type: "field", text: "بررسی پرونده کارکنان و گفت‌وگو با آنان نشان می‌دهد که آموزش‌های موردنیاز اجرا شده است." },
+            { code: "ب2-1-10", type: "field", text: "سوابق و گفت‌وگو با کارکنان نشان می‌دهد که اقدامات انگیزشی بر اساس معیارهای مصوب اجرا می‌شود." },
+            { code: "ب2-1-11", type: "field", text: "سوابق و گفت‌وگو با مدیران نشان می‌دهد که جانشینان واجد شرایط برای مشاغل کلیدی شناسایی شده‌اند." }
+          ]
+        },
+        {
+          id: "B2-2", code: "ب2-2",
+          title: "نظام پیشگیرانه بهداشت، ایمنی و سلامت محیط کار از طریق کنترل مخاطرات، آموزش و مدیریت حوادث مدیریت می‌شود.",
+          evidences: [
+            { code: "ب2-2-1", type: "system", text: "برنامه پیشگیری، گزارش‌دهی و بررسی حوادث و شبه‌حوادث شغلی، همراه با سوابق ثبت و تحلیل" },
+            { code: "ب2-2-2", type: "system", text: "گزارش بازدیدهای دوره‌ای بهداشت محیط و بهداشت حرفه‌ای با تأکید بر ایمنی از مراکز" },
+            { code: "ب2-2-3", type: "system", text: "برنامه و سوابق آموزش‌های بهداشت محیط و بهداشت حرفه‌ای متناسب با مخاطرات شایع" },
+            { code: "ب2-2-4", type: "system", text: "گزارش نتایج پایش و تحلیل روند شاخص‌های حوادث شغلی" },
+            { code: "ب2-2-5", type: "system", text: "فهرست مخاطرات شغلی شناسایی‌شده و اقدامات پیشگیرانه صورت‌گرفته در سطح شبکه" },
+            { code: "ب2-2-6", type: "field", text: "مشاهده و مصاحبه با کارکنان، دسترسی به وسایل حفاظت فردی متناسب و آموزش نحوه استفاده را تأیید می‌کند." },
+            { code: "ب2-2-7", type: "field", text: "بررسی سوابق و گفت‌وگو با کارکنان، گزارش‌دهی و پیشگیری از تکرار حوادث شغلی را تأیید می‌کند." }
           ]
         }
       ]
@@ -611,62 +1121,122 @@ const AXIS_B = {
   ]
 };
 
+/* Axis C */
 const AXIS_C = {
   id: "C", code: "ج", title: "نظام اطلاعات و بلوغ دیجیتال",
-  goal: "استقرار پرونده الکترونیک سلامت، ثبت کامل داده‌ها، ارزیابی کیفیت و محرمانگی اطلاعات.",
+  goal: "استقرار و بهره‌برداری از نظام اطلاعات سلامت یکپارچه، ایمن و مبتنی بر حاکمیت داده؛ به‌گونه‌ای که اطلاعات جمعیتی و خدمتی به‌صورت کامل، به‌روز، صحیح و محرمانه ثبت شود.",
   components: [
     {
       id: "C1", code: "ج1", title: "نظام اطلاعات سلامت یکپارچه",
       criteria: [
         {
-          id: "C1-1", code: "ج1-1", title: "جمعیت تحت پوشش به‌صورت کامل و به‌روز در سامانه ثبت شده است.",
+          id: "C1-1", code: "ج1-1",
+          title: "جمعیت تحت پوشش شبکه به‌صورت کامل، به‌روز، منتسب و قابل اتکا در سامانه اطلاعات سلامت ثبت و به‌روزرسانی شده و اعتبار آن سنجیده می‌شود.",
           evidences: [
             { code: "ج1-1-1", type: "system", text: "گزارش درصد جمعیت ثبت‌شده و فعال در سامانه اطلاعات سلامت" },
-            { code: "ج1-1-2", type: "field", text: "راستی‌آزمایی میدانی داده‌های جمعیتی در خانه‌های بهداشت" }
-          ]
-        }
-      ]
-    }
-  ]
-};
-
-const AXIS_F = {
-  id: "F", code: "د", title: "سلامت جمعیت و عدالت در سلامت",
-  goal: "شناسایی و پایش نابرابری‌های سلامت، اولویت‌بندی مناطق محروم و اجرای مداخلات هدفمند.",
-  components: [
-    {
-      id: "F1", code: "د1", title: "تحلیل سلامت جمعیت",
-      criteria: [
-        {
-          id: "د1-1", code: "د1-1", title: "وضعیت سلامت جمعیت تحت پوشش مستمراً تحلیل و پایش می‌شود.",
-          evidences: [
-            { code: "د1-1-1", type: "system", text: "گزارش تحلیل وضعیت سلامت جمعیت و نابرابری‌های منطقه‌ای" }
-          ]
-        }
-      ]
-    }
-  ]
-};
-
-const AXIS_D = {
-  id: "D", code: "ه", title: "دسترسی به خدمات",
-  goal: "ارائه عادلانه، فعال و جامع خدمات، نظام ارجاع، پیگیری بیماران مزمن و مراقبت‌های ویژه.",
-  components: [
-    {
-      id: "D1", code: "ه1", title: "ارائه فعال و یکپارچه خدمت",
-      criteria: [
-        {
-          id: "D1-1", code: "ه1-1", title: "خدمات مصوب سلامت اولیه متناسب با سطح ارائه به‌صورت فعال ارائه می‌شود.",
-          evidences: [
-            { code: "ه1-1-1", type: "system", text: "گزارش عملکرد ارائه خدمات فعال در سامانه سلامت" },
-            { code: "ه1-1-2", type: "field", text: "مشاهده میدانی دسترسی جمعیت به خدمات ضروری پایه‌ای" }
+            { code: "ج1-1-2", type: "system", text: "گزارش جمعیت ساکن، شناور، روستایی، شهری، حاشیه‌نشین، عشایری یا سایر گروه‌ها" },
+            { code: "ج1-1-3", type: "system", text: "گزارش مقایسه جمعیت ثبت‌شده در سامانه با منابع رسمی و مکمل جمعیتی" },
+            { code: "ج1-1-4", type: "system", text: "فهرست مراکز، پایگاه‌ها و خانه‌های بهداشت دارای جمعیت منتسب" },
+            { code: "ج1-1-5", type: "system", text: "گزارش نسبت جمعیت ثبت‌شده و فعال به جمعیت تحت پوشش رسمی شبکه" },
+            { code: "ج1-1-6", type: "field", text: "اعتبار اطلاعات جمعیتی سامانه، بر اساس نمونه‌گیری و تطبیق با منابع محلی بررسی می‌شود." },
+            { code: "ج1-1-7", type: "field", text: "سازوکار قابل‌ردیابی برای شناسایی و تعیین تکلیف افراد فاقد/ناقص‌پرونده وجود دارد." }
           ]
         },
         {
-          id: "D1-5", code: "ه1-5", title: "موارد خارج‌شده از چرخه مراقبت شناسایی و به چرخه خدمت بازگردانده می‌شوند.",
+          id: "C1-2", code: "ج1-2",
+          title: "به‌روزرسانی فعال اطلاعات جمعیتی شامل تولد، فوت، مهاجرت و جابه‌جایی جمعیت اجرا می‌شود.",
           evidences: [
-            { code: "ه1-5-1", type: "system", text: "فهرست افراد غایب از مراقبت و پیگیری‌های انجام‌شده" },
-            { code: "ه1-5-2", type: "field", text: "پیگیری میدانی بهورزان/مراقبان سلامت برای بازگرداندن بیماران" }
+            { code: "ج1-2-1", type: "system", text: "دستورالعمل/روش یا فرآیند به‌روزرسانی اطلاعات جمعیتی" },
+            { code: "ج1-2-2", type: "system", text: "مستندات به‌روزرسانی تولدها، فوت‌ها و مهاجرت‌ها" },
+            { code: "ج1-2-3", type: "system", text: "گزارش سالانه به‌روزرسانی اطلاعات جمعیتی" },
+            { code: "ج1-2-4", type: "field", text: "فرآیند به‌روزرسانی فعال جمعیت در مراکز یا خانه‌های بهداشت منتخب اجرا شده است." }
+          ]
+        },
+        {
+          id: "C1-3", code: "ج1-3",
+          title: "داده‌های کلیدی خدمات سلامت در بازه زمانی تعیین‌شده به‌صورت کامل و مطابق با الزامات ثبت الکترونیک در سامانه ثبت می‌شود.",
+          evidences: [
+            { code: "ج1-3-1", type: "system", text: "گزارش ثبت خدمات سلامت در بازه زمانی تعیین‌شده" },
+            { code: "ج1-3-2", type: "system", text: "گزارش میزان تکمیل اقلام اطلاعاتی ضروری خدمات سلامت در سامانه (حداقل ۹۰٪)" },
+            { code: "ج1-3-3", type: "field", text: "ثبت به‌موقع خدمات در مراکز منتخب انجام شده و با واقعیت خدمت همخوانی دارد." }
+          ]
+        },
+        {
+          id: "C1-4", code: "ج1-4",
+          title: "کنترل‌های دوره‌ای برای شناسایی، اصلاح و پیشگیری از ثبت صوری، تکراری، ناقص یا نادرست داده‌ها اجرا می‌شود.",
+          evidences: [
+            { code: "ج1-4-1", type: "system", text: "برنامه کنترل دوره‌ای کیفیت داده و گزارش موارد ثبت صوری یا تکراری" },
+            { code: "ج1-4-2", type: "system", text: "مستندات اصلاح داده‌های شناسایی‌شده و مغایرت‌گیری" },
+            { code: "ج1-4-3", type: "field", text: "سازوکار شناسایی و اصلاح خطاهای ثبت داده در مراکز منتخب اجرا می‌شود." }
+          ]
+        },
+        {
+          id: "C1-5", code: "ج1-5",
+          title: "صحت داده‌های جمعیتی و خدمتی سامانه هر سه ماه یک‌بار از طریق نمونه‌گیری، راستی‌آزمایی و مستند می‌شود.",
+          evidences: [
+            { code: "ج1-5-1", type: "system", text: "برنامه نمونه‌گیری و گزارش فصلی راستی‌آزمایی داده‌های جمعیتی و خدمتی" },
+            { code: "ج1-5-2", type: "field", text: "داده‌های سامانه در نمونه‌های بررسی‌شده با پرونده و ثبت محلی همخوانی دارد." }
+          ]
+        },
+        {
+          id: "C1-6", code: "ج1-6",
+          title: "بر اساس نتایج ارزیابی کیفیت داده‌ها، اقدامات اصلاحی و آموزش‌های هدفمند برای کاربران اجرا می‌شود.",
+          evidences: [
+            { code: "ج1-6-1", type: "system", text: "گزارش اجرای اقدامات اصلاحی کیفیت داده و مستندات آموزش کاربران سامانه" },
+            { code: "ج1-6-2", type: "field", text: "بهبود کیفیت ثبت داده پس از آموزش یا اقدام اصلاحی مستند است." }
+          ]
+        },
+        {
+          id: "C1-7", code: "ج1-7",
+          title: "نقش‌ها، مسئولیت‌ها و پاسخگویی افراد مرتبط با حاکمیت داده و کاربری سامانه به‌صورت شفاف تعریف می‌شود.",
+          evidences: [
+            { code: "ج1-7-1", type: "system", text: "فهرست به‌روز کاربران مجاز، ابلاغ مالک داده و شرح وظایف مرتبط" },
+            { code: "ج1-7-2", type: "field", text: "نقش‌های تعریف‌شده با عملکرد واقعی افراد در سامانه همخوانی دارد." }
+          ]
+        },
+        {
+          id: "C1-8", code: "ج1-8",
+          title: "دسترسی کاربران به سامانه اطلاعات سلامت بر اساس نقش و اصل حداقل دسترسی با رعایت امنیت و محرمانگی داده‌ها مدیریت می‌شود.",
+          evidences: [
+            { code: "ج1-8-1", type: "system", text: "ماتریس سطح‌بندی دسترسی کاربران و تعهدنامه محرمانگی اطلاعات سلامت" },
+            { code: "ج1-8-2", type: "field", text: "سطح دسترسی کاربران با نقش و محل خدمت آنان همخوانی دارد و محرمانگی رعایت می‌شود." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "C2", code: "ج2", title: "استفاده از اطلاعات سلامت",
+      criteria: [
+        {
+          id: "C2-1", code: "ج2-1",
+          title: "بر اساس داشبوردهای مدیریتی و گزارش‌های تحلیلی سامانه، اقدامات اصلاحی و برنامه‌های بهبود تعریف و پایش می‌شود.",
+          evidences: [
+            { code: "ج2-1-1", type: "system", text: "فهرست گزارش‌ها و داشبوردهای تحلیلی کلیدی و صورتجلسات استفاده در تصمیم‌گیری" },
+            { code: "ج2-1-2", type: "field", text: "مدیران و مسئولان به داشبوردها دسترسی دارند و از داده‌ها در پایش عملکرد استفاده می‌کنند." }
+          ]
+        },
+        {
+          id: "C2-2", code: "ج2-2",
+          title: "مراکز، پایگاه‌ها و خانه‌های بهداشت تابعه از داده‌های سامانه برای پایش عملکرد و شناسایی شکاف‌های خدمت استفاده می‌کنند.",
+          evidences: [
+            { code: "ج2-2-1", type: "system", text: "گزارش پایش عملکرد مراکز و گزارش افراد جامانده از خدمت" },
+            { code: "ج2-2-2", type: "field", text: "مراکز از داده‌های سامانه برای پایش پوشش و اصلاح فرآیند ارائه خدمت استفاده می‌کنند." }
+          ]
+        },
+        {
+          id: "C2-3", code: "ج2-3",
+          title: "از ابزارهای سلامت دیجیتال برای پیگیری فعال بیماران، کاهش قطع مراقبت و تداوم مراقبت استفاده می‌شود.",
+          evidences: [
+            { code: "ج2-3-1", type: "system", text: "گزارش پیامک‌های یادآوری، تماس‌های تلفنی و مشاوره از راه دور برای بیماران" },
+            { code: "ج2-3-2", type: "field", text: "ابزارهای دیجیتال برای پیگیری فعال و بهبود تداوم مراقبت به کار گرفته می‌شوند." }
+          ]
+        },
+        {
+          id: "C2-4", code: "ج2-4",
+          title: "مداخلات اجرایی بر اساس تحلیل داده‌ها طراحی و اجرا می‌شود و اثربخشی آن‌ها قابل اندازه‌گیری است.",
+          evidences: [
+            { code: "ج2-4-1", type: "system", text: "مستندات انتخاب مسئله اولویت‌دار و طراحی مداخلات مبتنی بر داده" },
+            { code: "ج2-4-2", type: "field", text: "مداخلات بر تحلیل داده استوار است و نتایج آن در بهبود شاخص‌ها قابل اندازه‌گیری است." }
           ]
         }
       ]
@@ -674,7 +1244,389 @@ const AXIS_D = {
   ]
 };
 
-const ALL_AXES = [AXIS_A, AXIS_B, AXIS_C, AXIS_F, AXIS_D];
+/* Axis F */
+const AXIS_F = {
+  id: "F", code: "د", title: "سلامت جمعیت و عدالت در سلامت",
+  goal: "اطمینان از تحلیل مستمر و شواهدمحور وضعیت سلامت جمعیت تحت پوشش، شناسایی و مدیریت نابرابری‌های سلامت در مناطق و گروه‌های جمعیتی، و به‌کارگیری نتایج در تصمیم‌گیری.",
+  components: [
+    {
+      id: "F1", code: "د1", title: "تحلیل سلامت جمعیت و تصمیم‌گیری",
+      criteria: [
+        {
+          id: "F1-1", code: "د1-1",
+          title: "وضعیت سلامت جمعیت تحت پوشش شبکه به‌صورت مستمر و مبتنی بر شواهد تحلیل می‌شود.",
+          evidences: [
+            { code: "د1-1-1", type: "system", text: "گزارش تحلیل وضعیت سلامت جمعیت تحت پوشش شبکه" },
+            { code: "د1-1-2", type: "system", text: "فهرست منابع داده‌های ثبتی و میدانی و گزارش شاخص‌های بیماری‌ها و عوامل خطر" },
+            { code: "د1-1-3", type: "field", text: "مسئولان واحدهای منتخب از آخرین وضعیت سلامت جمعیت تحت پوشش خود آگاهی دارند." }
+          ]
+        },
+        {
+          id: "F1-2", code: "د1-2",
+          title: "نتایج تحلیل وضعیت سلامت در اولویت‌بندی مسائل و مداخلات شبکه به‌کار گرفته می‌شود.",
+          evidences: [
+            { code: "د1-2-1", type: "system", text: "فهرست و اولویت‌بندی مسائل سلامت و مستندات انطباق برنامه‌های عملیاتی" },
+            { code: "د1-2-2", type: "field", text: "مدیران و مسئولان از نتایج تحلیل سلامت در تصمیم‌گیری‌های اجرایی استفاده می‌کنند." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "F2", code: "د2", title: "عدالت در سلامت و مدیریت نابرابری‌ها",
+      criteria: [
+        {
+          id: "F2-1", code: "د2-1",
+          title: "نابرابری‌های سلامت در مناطق و گروه‌های جمعیتی تحت پوشش شناسایی و پایش می‌شود.",
+          evidences: [
+            { code: "د2-1-1", type: "system", text: "فهرست مناطق و گروه‌های آسیب‌پذیر و اطلس توزیع جغرافیایی مناطق کم‌برخوردار" },
+            { code: "د2-1-2", type: "system", text: "گزارش تحلیلی شاخص‌های سلامت به تفکیک منطقه و گروه جمعیتی" },
+            { code: "د2-1-3", type: "field", text: "شناسایی و پیگیری گروه‌های آسیب‌پذیر در فرایند ارائه خدمت قابل مشاهده است." }
+          ]
+        },
+        {
+          id: "F2-2", code: "د2-2",
+          title: "نتایج تحلیل نابرابری‌های سلامت در تخصیص منابع و طراحی مداخلات هدفمند به‌کار گرفته می‌شود.",
+          evidences: [
+            { code: "د2-2-1", type: "system", text: "برنامه‌های مداخله‌ای هدفمند و مستندات تخصیص منابع طبق سطح محرومیت" },
+            { code: "د2-2-2", type: "field", text: "شواهد انطباق تخصیص منابع با نیاز واقعی و آسیب‌پذیری جمعیت مشاهده می‌شود." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "F3", code: "د3", title: "پایش پیامدهای سلامت جمعیت",
+      criteria: [
+        {
+          id: "F3-1", code: "د3-1",
+          title: "تغییرات شاخص‌های منتخب سلامت جمعیت در نتیجه مداخلات شبکه پایش می‌شود.",
+          evidences: [
+            { code: "د3-1-1", type: "system", text: "فهرست و مقادیر پایه شاخص‌های منتخب و گزارش تغییرات پس از مداخله" },
+            { code: "د3-1-2", type: "field", text: "تغییرات شاخص‌های منتخب پایش شده و نتایج آن قابل ارائه است." }
+          ]
+        },
+        {
+          id: "F3-2", code: "د3-2",
+          title: "در صورت عدم تحقق بهبود مورد انتظار، برنامه بهبود/اقدامات اصلاحی متناسب طراحی و اجرا می‌شود.",
+          evidences: [
+            { code: "د3-2-1", type: "system", text: "تحلیل علل عدم تحقق بهبود و برنامه اقدام اصلاحی با زمان‌بندی" },
+            { code: "د3-2-2", type: "field", text: "اقدامات اصلاحی در مراکز منتخب اجرا شده و شواهد پیگیری آن موجود است." }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+/* Axis D */
+const AXIS_D = {
+  id: "D", code: "ه", title: "دسترسی به خدمات",
+  goal: "اطمینان از ارائه عادلانه، فعال، جامع، یکپارچه، مستمر و مبتنی بر شواهد خدمات سلامت اولیه متناسب با نیاز جمعیت تحت پوشش، اجرای مؤثر نظام ارجاع و تداوم مراقبت.",
+  components: [
+    {
+      id: "D1", code: "ه1", title: "ارائه فعال، جامع و یکپارچه خدمت",
+      criteria: [
+        {
+          id: "D1-1", code: "ه1-1",
+          title: "خدمات مصوب سلامت اولیه متناسب با سطح ارائه خدمت و نیاز جمعیت، به‌صورت فعال و مستمر ارائه می‌شود.",
+          evidences: [
+            { code: "ه1-1-1", type: "system", text: "فهرست بسته مصوب خدمات متناسب با هر سطح ارائه خدمت" },
+            { code: "ه1-1-2", type: "system", text: "گزارش عملکرد ارائه خدمات به‌صورت فعال (تعداد مراقبت‌های فعال انجام‌شده)" },
+            { code: "ه1-1-3", type: "system", text: "مستندات مدیریت زمان‌بندی ارائه خدمات، نوبت‌دهی و ساعات فعالیت" },
+            { code: "ه1-1-4", type: "field", text: "دسترسی جمعیت تحت پوشش به خدمات پایه در واحد ارائه خدمت مشاهده می‌شود." },
+            { code: "ه1-1-5", type: "field", text: "شواهد معتبر از پوشش واقعی خدمات منتخب در جمعیت هدف وجود دارد و دوره‌ای پایش می‌شود." }
+          ]
+        },
+        {
+          id: "D1-2", code: "ه1-2",
+          title: "نظام ارجاع و تداوم مراقبت در مسیر ارائه خدمات سلامت اولیه فعال است.",
+          evidences: [
+            { code: "ه1-2-1", type: "system", text: "مستندات ثبت ارجاع در سامانه‌های مرتبط، شامل فرم ارجاع، کد رهگیری و مقصد" },
+            { code: "ه1-2-2", type: "system", text: "گزارش پیگیری موارد ارجاع‌شده و وضعیت دریافت بازخورد از سطح بالاتر" },
+            { code: "ه1-2-3", type: "system", text: "گزارش موارد بازگشت از ارجاع و اقدامات انجام‌شده برای تداوم مراقبت در سطح اول" },
+            { code: "ه1-2-4", type: "field", text: "ثبت و پیگیری ارجاع در پرونده الکترونیک یا کاغذی مراجعین منتخب مشاهده می‌شود." },
+            { code: "ه1-2-5", type: "field", text: "کارکنان واحد ارائه خدمت از مسیر ارجاع و نحوه پیگیری بازخورد آگاهی دارند." }
+          ]
+        },
+        {
+          id: "D1-3", code: "ه1-3",
+          title: "خدمات سلامت اولیه بر اساس راهنماهای بالینی ملی و شواهد علمی (EBP) ارائه می‌شود.",
+          evidences: [
+            { code: "ه1-3-1", type: "system", text: "فهرست راهنماهای بالینی ملی، دستورالعمل‌ها و بسته‌های خدمتی ابلاغی" },
+            { code: "ه1-3-2", type: "system", text: "چک‌لیست‌های پایش انطباق ارائه خدمات با راهنماهای بالینی ملی" },
+            { code: "ه1-3-3", type: "field", text: "راهنماها و الگوریتم‌های کلیدی در محل ارائه خدمت در دسترس قرار دارد." },
+            { code: "ه1-3-4", type: "field", text: "نحوه ارائه خدمت در پرونده‌های منتخب با دستورالعمل‌های ملی تطابق دارد." }
+          ]
+        },
+        {
+          id: "D1-4", code: "ه1-4",
+          title: "بیماران مزمن و گروه‌های پرخطر به‌صورت منظم پیگیری می‌شوند.",
+          evidences: [
+            { code: "ه1-4-1", type: "system", text: "فهرست بیماران مزمن ثبت‌شده (دیابت، فشار خون، چربی خون، آسم)" },
+            { code: "ه1-4-2", type: "system", text: "فهرست گروه‌های پرخطر (مادران باردار پرخطر، کودکان و سالمندان پرخطر)" },
+            { code: "ه1-4-3", type: "system", text: "مستندات تماس تلفنی، پیامک، مراجعه حضوری یا پیگیری توسط بهورز/مراقب" },
+            { code: "ه1-4-4", type: "field", text: "پرونده‌های منتخب بیماران مزمن دارای ثبت منظم مراقبت و پیگیری هستند." },
+            { code: "ه1-4-5", type: "field", text: "شواهد انجام مراقبت فعال برای بیماران غایب یا کنترل‌نشده مشاهده می‌شود." }
+          ]
+        },
+        {
+          id: "D1-5", code: "ه1-5",
+          title: "موارد خارج‌شده از چرخه مراقبت شناسایی و به چرخه خدمت بازگردانده می‌شوند.",
+          evidences: [
+            { code: "ه1-5-1", type: "system", text: "فهرست افراد خارج‌شده از چرخه مراقبت یا دارای تأخیر در دریافت خدمت" },
+            { code: "ه1-5-2", type: "system", text: "مستندات تماس، پیگیری، دعوت مجدد یا مراجعه درب منزل" },
+            { code: "ه1-5-3", type: "system", text: "گزارش تعداد و درصد افراد بازگردانده‌شده به چرخه مراقبت پس از پیگیری فعال" },
+            { code: "ه1-5-4", type: "field", text: "نمونه‌هایی از تماس، دعوت مجدد یا پیگیری میدانی در پرونده یا دفاتر واحد مشاهده می‌شود." }
+          ]
+        },
+        {
+          id: "D1-6", code: "ه1-6",
+          title: "بازخورد مراجعین در بهبود ارائه خدمات به‌کار گرفته می‌شود.",
+          evidences: [
+            { code: "ه1-6-1", type: "system", text: "گزارش تحلیل شاخص‌های رضایتمندی مراجعین و رسیدگی به شکایات" },
+            { code: "ه1-6-2", type: "system", text: "مستندات اقدامات اصلاحی یا بهبود فرآیندها بر اساس بازخورد مراجعین" },
+            { code: "ه1-6-3", type: "field", text: "مسیرهای اعلام نظر یا پیشنهاد برای مراجعین در واحد قابل استفاده است." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "D2", code: "ه2", title: "مراقبت‌های ادغام‌یافته و جامعه‌محور",
+      criteria: [
+        {
+          id: "D2-1", code: "ه2-1",
+          title: "گروه‌های آسیب‌پذیر و ویژه به‌صورت نظام‌مند شناسایی و ثبت می‌شوند.",
+          evidences: [
+            { code: "ه2-1-1", type: "system", text: "فهرست گروه‌های آسیب‌پذیر و ویژه در جمعیت تحت پوشش" },
+            { code: "ه2-1-2", type: "system", text: "پروفایل سلامت جمعیت و نقشه پراکندگی گروه‌های آسیب‌پذیر" },
+            { code: "ه2-1-3", type: "field", text: "فهرست گروه‌های آسیب‌پذیر در واحد ارائه خدمت موجود و به‌روز است." }
+          ]
+        },
+        {
+          id: "D2-2", code: "ه2-2",
+          title: "مراقبت‌های ادغام‌یافته بر اساس نیازهای ثبت‌شده و پروفایل سلامت برنامه‌ریزی می‌شود.",
+          evidences: [
+            { code: "ه2-2-1", type: "system", text: "برنامه عملیاتی ارائه مراقبت‌های ادغام‌یافته مبتنی بر نیازهای ثبت‌شده" },
+            { code: "ه2-2-2", type: "field", text: "برنامه مراقبت ادغام‌یافته با نیاز واقعی جمعیت تحت پوشش تطابق دارد." }
+          ]
+        },
+        {
+          id: "D2-3", code: "ه2-3",
+          title: "خدمات ضروری در محل زندگی یا تجمع گروه‌های هدف ارائه می‌شود.",
+          evidences: [
+            { code: "ه2-3-1", type: "system", text: "برنامه زمان‌بندی ارائه خدمات خارج از واحد در منزل، مدارس و نقاط کم‌دسترسی" },
+            { code: "ه2-3-2", type: "field", text: "نمونه‌هایی از ثبت خدمات ارائه‌شده در منزل یا مدرسه در پرونده مشاهده می‌شود." }
+          ]
+        },
+        {
+          id: "D2-4", code: "ه2-4",
+          title: "همکاری بین‌بخشی با نهادهای مرتبط برقرار است.",
+          evidences: [
+            { code: "ه2-4-1", type: "system", text: "تفاهم‌نامه‌ها و صورتجلسات برنامه مشترک با آموزش و پرورش، بهزیستی، شهرداری" },
+            { code: "ه2-4-2", type: "field", text: "شواهد همکاری فعال واحد سلامت با نهادهای محلی مشاهده می‌شود." }
+          ]
+        },
+        {
+          id: "D2-5", code: "ه2-5",
+          title: "مسیر مراقبتی افراد تحت پوشش مشخص و قابل پیگیری است.",
+          evidences: [
+            { code: "ه2-5-1", type: "system", text: "مسیر مراقبتی تعریف‌شده برای گروه‌های هدف و الگوریتم‌های مصوب" },
+            { code: "ه2-5-2", type: "field", text: "مسیر مراقبت در پرونده افراد منتخب قابل ردیابی است." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "D3", code: "ه3", title: "سلامت مادر، کودک و نوجوان",
+      criteria: [
+        {
+          id: "D3-1", code: "ه3-1",
+          title: "مراقبت‌های مادر، کودک و نوجوان مطابق دستورالعمل‌های ملی ارائه می‌شود.",
+          evidences: [
+            { code: "ه3-1-1", type: "system", text: "فهرست دستورالعمل‌ها و بسته‌های خدمتی ملی مرتبط با سلامت مادر و کودک" },
+            { code: "ه3-1-2", type: "field", text: "پرونده‌های منتخب دارای ثبت مراقبت مطابق دستورالعمل‌های ملی است." }
+          ]
+        },
+        {
+          id: "D3-2", code: "ه3-2",
+          title: "پوشش مراقبت‌های پیش از بارداری، حین بارداری و پس از زایمان پایش می‌شود.",
+          evidences: [
+            { code: "ه3-2-1", type: "system", text: "گزارش پوشش مراقبت‌های دوران بارداری و پس از زایمان" },
+            { code: "ه3-2-2", type: "field", text: "فهرست مادران باردار غایب یا پرخطر در واحد موجود و در حال پیگیری است." }
+          ]
+        },
+        {
+          id: "D3-3", code: "ه3-3",
+          title: "رشد و تکامل کودک و واکسیناسیون به‌موقع پیگیری می‌شود.",
+          evidences: [
+            { code: "ه3-3-1", type: "system", text: "گزارش پوشش مراقبت رشد و واکسیناسیون کودکان" },
+            { code: "ه3-3-2", type: "field", text: "کارت واکسن و نمودار رشد کودکان منتخب کامل و به‌روز است." }
+          ]
+        },
+        {
+          id: "D3-4", code: "ه3-4",
+          title: "موارد پرخطر در مادران، نوزادان و کودکان شناسایی و ارجاع می‌شوند.",
+          evidences: [
+            { code: "ه3-4-1", type: "system", text: "فهرست مادران، نوزادان و کودکان پرخطر و گزارش ارجاع به متخصص/بیمارستان" },
+            { code: "ه3-4-2", type: "field", text: "پرونده موارد پرخطر منتخب دارای ثبت تشخیص خطر، ارجاع و پیگیری است." }
+          ]
+        },
+        {
+          id: "D3-5", code: "ه3-5",
+          title: "آموزش‌های پایه و ضروری به مادران و مراقبان ارائه می‌شود.",
+          evidences: [
+            { code: "ه3-5-1", type: "system", text: "برنامه و محتوای آموزشی استاندارد برای مادران و مراقبان" },
+            { code: "ه3-5-2", type: "field", text: "مادران یا مراقبان منتخب پیام‌های کلیدی آموزش‌داده‌شده را بیان می‌کنند." }
+          ]
+        },
+        {
+          id: "D3-6", code: "ه3-6",
+          title: "آموزش‌های اختصاصی و سنجش رفتار ارائه می‌شود.",
+          evidences: [
+            { code: "D3-6-1", type: "system", text: "گزارش سنجش اثربخشی آموزش و ارزیابی رفتار مادر در پیگیری علائم خطر" },
+            { code: "D3-6-2", type: "field", text: "شواهد پیگیری رفتارهای مراقبتی پس از آموزش در پرونده مشاهده می‌شود." }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+/* Axis E */
+const AXIS_E = {
+  id: "E", code: "و", title: "کیفیت، ایمنی و اثربخشی خدمات",
+  goal: "اطمینان از ارائه خدمات باکیفیت، ایمن، استاندارد و اثربخش در تمامی مراکز، پایگاه‌ها و خانه‌های بهداشت و کنترل خطرات بالینی.",
+  components: [
+    {
+      id: "E1", code: "و1", title: "ایمنی بیمار و مراقبت بالینی",
+      criteria: [
+        {
+          id: "E1-1", code: "و1-1",
+          title: "راهنماهای بالینی و پروتکل‌های ایمنی ارائه خدمت تدوین، ابلاغ و اجرا می‌شود.",
+          evidences: [
+            { code: "و1-1-1", type: "system", text: "فهرست راهنماها و پروتکل‌های ابلاغ‌شده کنترل کیفیت و ایمنی به مراکز" },
+            { code: "و1-1-2", type: "system", text: "چک‌لیست‌های پایش دوره‌ای ایمنی و بهداشت در واحدهای ارائه خدمت" },
+            { code: "و1-1-3", type: "field", text: "مشاهده میدانی انطباق ارائه خدمات با استانداردهای ایمنی در مراکز منتخب" },
+            { code: "و1-1-4", type: "field", text: "آگاهی کارکنان از الزامات ایمنی بیمار و نحوه پیشگیری از خطا" }
+          ]
+        },
+        {
+          id: "E1-2", code: "و1-2",
+          title: "نظام گزارش‌دهی و تحلیل خطاهای خدماتی و حوادث ناخواسته (Adverse Events) فعال است.",
+          evidences: [
+            { code: "و1-2-1", type: "system", text: "دستورالعمل ثبت و تحلیل خطاهای بالینی و حوادث ناخواسته" },
+            { code: "و1-2-2", type: "system", text: "گزارش‌های تحلیل خطاهای ثبت‌شده و اقدام اصلاحی صورت‌گرفته" },
+            { code: "و1-2-3", type: "field", text: "وجود فرم‌ها و سازوکار ثبت خطا در مراکز و عدم برخوردهای مجازات‌آمیز" }
+          ]
+        },
+        {
+          id: "E1-3", code: "و1-3",
+          title: "کنترل عفونت، بهداشت وسایل و مدیریت پسماندهای پزشکی طبق ضوابط اجرا می‌شود.",
+          evidences: [
+            { code: "و1-3-1", type: "system", text: "برنامه و دستورالعمل کنترل عفونت و تفکیک و دفع پسماندهای عفونی" },
+            { code: "و1-3-2", type: "system", text: "قرارداد با شرکت‌های مجاز جمع‌آوری پسماند پزشکی" },
+            { code: "و1-3-3", type: "field", text: "مشاهده استریل‌سازی تجهیزات و نگهداری صحیح پسماندهای پزشکی در مرکز" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "E2", code: "و2", title: "ارتقای کیفیت و ممیزی بالینی",
+      criteria: [
+        {
+          id: "E2-1", code: "و2-1",
+          title: "پایش دوره‌ای کیفیت ارائه خدمات انجام شده و برنامه‌های بهبود کیفیت (QI) تدوین و اجرا می‌گردد.",
+          evidences: [
+            { code: "و2-1-1", type: "system", text: "برنامه سالانه ارتقای کیفیت و ممیزی خدمات سلامت در شبکه" },
+            { code: "و2-1-2", type: "system", text: "گزارش پروژه‌های بهبود کیفیت اجراشده در یک‌سال گذشته" },
+            { code: "و2-1-3", type: "field", text: "نمایش تغییرات مثبت در شاخص‌های کیفیت پس از اجرای پروژه بهبود" }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+/* Axis G */
+const AXIS_G = {
+  id: "G", code: "ز", title: "پاسخگویی اجتماعی و مردم‌محوری",
+  goal: "ارتقای پاسخگویی، رعایت کرامت انسانی، جلب مشارکت‌های مردمی و تکریم مراجعین در تمام سطوح ارائه خدمت.",
+  components: [
+    {
+      id: "G1", code: "ز1", title: "کرامت مراجعین و پاسخگویی شبکه",
+      criteria: [
+        {
+          id: "G1-1", code: "ز1-1",
+          title: "منشور حقوق گیرندگان خدمت نصب شده و حفظ محرمانی و حریم خصوصی مراجعین تضمین می‌گردد.",
+          evidences: [
+            { code: "ز1-1-1", type: "system", text: "دستورالعمل رعایت حقوق گیرندگان خدمت و حفظ حریم خصوصی مراجعین" },
+            { code: "ز1-1-2", type: "field", text: "نصب منشور حقوق بیمار/مراجع در دید عموم و رعایت حریم خصوصی در معاینات" }
+          ]
+        },
+        {
+          id: "G1-2", code: "ز1-2",
+          title: "سامانه و صندوق‌های دریافت، رسیدگی و تحلیل شکایات و نظرات مردم فعال است.",
+          evidences: [
+            { code: "ز1-2-1", type: "system", text: "گزارش رسیدگی به شکایات واصله از طریق سامانه ۱۹۰ یا صندوق‌های مرکز" },
+            { code: "ز1-2-2", type: "system", text: "صورتجلسات بررسی شکایات و بازخورد داده‌شده به شاکیان" },
+            { code: "ز1-2-3", type: "field", text: "امکان ثبت شکایت یا پیشنهاد برای مراجعین در مراکز مهیا است." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "G2", code: "ز2", title: "مشارکت جامعه و جلب خیرین سلامت",
+      criteria: [
+        {
+          id: "G2-1", code: "ز2-1",
+          title: "شبکه داوطلبان، رابطین و سفیران سلامت در ارتقای سواد سلامت جامعه فعال است.",
+          evidences: [
+            { code: "ز2-1-1", type: "system", text: "فهرست و آمار سفیران و رابطین سلامت فعال در مناطق شهری و روستایی" },
+            { code: "ز2-1-2", type: "system", text: "گزارش جلسات آموزشی و برنامه‌های اجراشده توسط سفیران سلامت" },
+            { code: "ز2-1-3", type: "field", text: "مشارکت واقعی داوطلبان سلامت در فراخوان‌ها و مراقبت‌های فعال جامعه" }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+/* Axis H */
+const AXIS_H = {
+  id: "H", code: "ح", title: "تاب‌آوری و مدیریت خطر",
+  goal: "ارتقای آمادگی، کاهش خطر بلایا و فوریت‌ها و تضمین تداوم خدمات حیاتی سلامت در شرایط بحران.",
+  components: [
+    {
+      id: "H1", code: "ح1", title: "آمادگی و ایمنی در بلایا",
+      criteria: [
+        {
+          id: "H1-1", code: "ح1-1",
+          title: "برنامه جامع مدیریت خطر بلایا (EOP) تدوین، ابلاغ و ایمنی سازمانی مراکز ارزیابی می‌شود.",
+          evidences: [
+            { code: "ح1-1-1", type: "system", text: "سند EOP شبکه و گزارش ارزیابی ایمنی غیرسازمانی و سازمانی (FSI/SSI)" },
+            { code: "ح1-1-2", type: "system", text: "برنامه تمرین‌ها و مانورهای دوره‌ای مقابله با بلایا" },
+            { code: "ح1-1-3", type: "field", text: "وجود تجهیزات اطفای حریق، مسیرهای خروج اضطراری و آگاهی کارکنان" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "H2", code: "ح2", title: "تداوم ارائه خدمات حیاتی",
+      criteria: [
+        {
+          id: "H2-1", code: "ح2-1",
+          title: "تأمین منابع حیاتی، برق اضطراری، زنجیره سرد و ذخایر دارویی در شرایط بحران تضمین شده است.",
+          evidences: [
+            { code: "ح2-1-1", type: "system", text: "شناسنامه موتور برق اضطراری و سامانه هشدار دمای زنجیره سرد واکسن" },
+            { code: "ح2-1-2", type: "system", text: "ذخیره راهبردی داروها و ملزومات پزشکی فوریت‌ها" },
+            { code: "ح2-1-3", type: "field", text: "عملکرد صحیح مولد برق اضطراری و پایش زنجیره سرد در بازدید میدانی" }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+const ALL_AXES = [AXIS_A, AXIS_B, AXIS_C, AXIS_F, AXIS_D, AXIS_E, AXIS_G, AXIS_H];
 
 // State Management
 const STORAGE_KEY = "pamphc_current_v1";
@@ -685,7 +1637,7 @@ let state = loadCurrentState() || {
   evidence: {},
   notes: {},
   levels: {},
-  openComponents: { A1: true, B1: true, C1: true, D1: true, F1: true }
+  openComponents: { A1: true, B1: true, C1: true, D1: true, F1: true, E1: true, G1: true, H1: true }
 };
 
 let activeTab = "overview";
@@ -817,16 +1769,12 @@ function renderAxisNav() {
 function renderMainViews() {
   const overviewEl = document.getElementById("viewOverview");
   const axisEl = document.getElementById("viewAxis");
-  const compareEl = document.getElementById("viewCompare");
 
   overviewEl.style.display = activeTab === "overview" ? "block" : "none";
-  axisEl.style.display = (activeTab !== "overview" && activeTab !== "compare") ? "block" : "none";
-  compareEl.style.display = activeTab === "compare" ? "block" : "none";
+  axisEl.style.display = activeTab !== "overview" ? "block" : "none";
 
   if (activeTab === "overview") {
     renderOverviewContent();
-  } else if (activeTab === "compare") {
-    renderCompareContent();
   } else {
     renderAxisContent();
   }
@@ -880,6 +1828,7 @@ function renderOverviewContent() {
     const pct = getAxisScorePct(axis);
     const b = getBandForPct(pct);
     const meta = AXES_META.find(m => m.id === axis.id);
+
     return `
       <div class="axis-summary-card" data-axis="${axis.id}">
         <div class="head">
@@ -888,7 +1837,7 @@ function renderOverviewContent() {
         </div>
         <h4>${axis.title}</h4>
         <p>${axis.goal}</p>
-        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:12px">
           <span class="band-tag band-${b.tone}">${b.label}</span>
           <span style="font-family:var(--font-code);font-weight:800;font-size:15px">${pct===null ? '—' : fa(pct)+'٪'}</span>
         </div>
@@ -908,7 +1857,9 @@ function renderOverviewContent() {
 
 function renderSearchResults() {
   const container = document.getElementById("searchResultsContainer");
-  const query = (document.getElementById("searchCriteriaInput").value || "").trim().toLowerCase();
+  if (!container) return;
+  const inputEl = document.getElementById("searchCriteriaInput");
+  const query = (inputEl ? inputEl.value || "" : "").trim().toLowerCase();
 
   let matches = [];
   ALL_AXES.forEach(axis => {
@@ -920,6 +1871,7 @@ function renderSearchResults() {
 
         if (currentFilter === "unscored" && score !== null) match = false;
         if (currentFilter === "critical" && !isCrit) match = false;
+        if (currentFilter === "weaknesses" && (score === null || score >= 3)) match = false;
 
         if (match && query) {
           const tMatch = cr.title.toLowerCase().includes(query);
@@ -949,11 +1901,23 @@ function renderAxisContent() {
 
   if (!axis || !meta) return;
 
+  const axisPct = getAxisScorePct(axis);
+  const band = getBandForPct(axisPct);
+
   container.innerHTML = `
     <div class="section-head">
       <h2>محور ${meta.code} — ${meta.title} <small style="font-family:var(--font-code);font-size:12px;color:var(--ink-soft)">(وزن در کل: ${fa(meta.weight)}٪)</small></h2>
       <p>${axis.goal}</p>
     </div>
+
+    <div class="friendly-tip-box">
+      <div class="tip-icon">✏️</div>
+      <div class="tip-content">
+        <span class="tip-title">نحوه ارزیابی محور ${meta.code}:</span>
+        <p class="tip-desc">شواهد را تیک بزنید و سطح ۰ تا ۵ را انتخاب فرمایید. در امتیاز زیر ۳، ۳ گام عملیاتی ارتقا پیشنهاد می‌شود.</p>
+      </div>
+    </div>
+
     <div id="componentsAccordion"></div>
   `;
 
@@ -995,12 +1959,186 @@ function renderAxisContent() {
   bindCriterionEvents(compBox);
 }
 
+// Smart Deterministic Operational Recommendations Generator (Rule-based, No AI)
+function getOperationalRecommendations(cr, currentScore) {
+  if (currentScore === null || currentScore >= 3) return [];
+
+  const SPECIFIC_STEPS = {
+    "A1-1": {
+      0: [
+        "تشکیل کارگروه عملیاتی ویژه با حضور مدیر شبکه و تدوین سند راهبردی اولیه ظرف ۲ هفته.",
+        "استخراج نیم‌رخ سلامت شهرستان و اولویت‌بندی برنامه‌های سلامت مبتنی بر الگوی PAM-PHC.",
+        "تصویب سند راهبردی در شورای سلامت شهرستان و ابلاغ رسمی به کلیه مراکز و خانه‌های بهداشت."
+      ],
+      1: [
+        "یکپارچه‌سازی برنامه‌های عملیاتی پراکنده واحدها در قالب یک سند جامع با زمان‌بندی شفاف.",
+        "برگزاری دوره توجیهی شاخص‌های کلیدی برنامه برای تمامی روسای مراکز و مراقبان سلامت.",
+        "تعیین مسئول پایش اختصاصی برای هر یک از اهداف عملیاتی پنج‌گانه سند."
+      ],
+      2: [
+        "بازنگری و انطباق کامل اهداف عملیاتی با اعتبارات و منابع تخصیصی سال جاری شبکه.",
+        "استقرار چک‌لیست پایش سه‌ماهه میزان تحقق اهداف سند راهبردی در سطوح محیطی.",
+        "اجرای اقدامات اصلاحی فوری جهت رفع انحرافات شناسایی‌شده در پایش‌های میانی."
+      ]
+    },
+    "A2-1": {
+      0: [
+        "صدور ابلاغ رسمی اعضای کمیته مدیریت عملکرد و تنظیم تقویم سالانه برگزاری جلسات.",
+        "تدوین شیوه‌نامه استاندارد تنظیم صورتجلسات و پیگیری مصوبات مبتنی بر داده.",
+        "برگزاری اولین جلسه رسمی با دستورکار تحلیل چالش‌های ساختاری اولویت‌دار شبکه."
+      ],
+      1: [
+        "الزام واحدهای ستادی به ارائه گزارش‌های داده‌محور و سامانه‌ای در تمام جلسات کمیته.",
+        "ایجاد سیستم نرم‌افزاری یا دفتر رسمی پیگیری مصوبات با تعیین مسئول و مهلت اقدام.",
+        "ارزیابی درصد تحقق مصوبات جلسات قبل در ۵ دقیقه نخست هر جلسه جدید."
+      ],
+      2: [
+        "ارتقای تحلیل داده‌های عملکردی از توصیفی به تحلیل ریشه‌ای علت مشکلات (RCA).",
+        "ارسال بازخورد کتبی و منظم مصوبات و تحلیل عملکرد به تمامی مراکز محیطی تابعه.",
+        "استقرار نظام تشویق و تقدیر از مراکز برتر در میزان تحقق مصوبات مدیریت عملکرد."
+      ]
+    },
+    "B1-1": {
+      0: [
+        "احصای کامل و شفاف وضعیت موجود نیروی انسانی شاغل در تمام سطوح و مراکز شبکه.",
+        "تطبیق توزیع پرسنل با تشکیلات مصوب و ضوابط ابلاغی جهت شناسایی کمبودها.",
+        "تدوین برنامه اولویت‌دار توزیع عادلانه نیروی انسانی بر اساس بار خدمت و جمعیت."
+      ],
+      1: [
+        "تدوین فرایند رسمی ارزیابی صلاحیت حرفه‌ای قبل از به‌کارگیری نیروهای جدید.",
+        "تکمیل و به‌روزرسانی شناسنامه‌های شغلی و شرح وظایف کتبی برای کلیه رده‌ها.",
+        "طراحی سامانه یا بانک داده جامع آموزش‌های شغلی بدو و حین خدمت پرسنل."
+      ],
+      2: [
+        "تکمیل چینش نیروی انسانی در مناطق محروم و مرزی تحت پوشش شبکه بهداشت.",
+        "اجرای پایش‌های میدانی دوره‌ای جهت ارزیابی کیفیت ارائه خدمت توسط کارکنان.",
+        "پیاده‌سازی بسته انگیزشی و تسهیلات نگهداشت برای پرسنل مناطق کم‌برخوردار."
+      ]
+    },
+    "C1-1": {
+      0: [
+        "پایش زیرساخت‌های سخت‌افزاری، رایانه‌ای و اتصال اینترنت خانه‌ها و مراکز بهداشت.",
+        "برگزاری دوره بازآموزی سریع ثبت استاندارد داده‌ها در سامانه یکپارچه سلامت.",
+        "تعیین هدف‌گذاری و سهمیه روزانه ثبت اطلاعات برای بهورزان و مراقبان سلامت."
+      ],
+      1: [
+        "پایش مستمر روزانه میزان ثبت خدمت و شناسایی خانوارهای لکه‌گیری نشده.",
+        "اعزام تیم‌های سیار فراخوان جمعیت جهت تکمیل پرونده الکترونیک در مناطق حاشیه‌ای.",
+        "ممیزی دوره‌ای داده‌ها جهت ارتقای صحت و کیفیت ثبت اطلاعات سامانه‌ای."
+      ],
+      2: [
+        "ارتقای پوشش ثبت فعال پرونده الکترونیک به بالای ۹۵٪ برای تمامی گروه‌های سنی.",
+        "اجرای راستی‌آزمایی متقاطع بین داده‌های ثبت‌شده سامانه‌ای و بازرسی‌های میدانی.",
+        "تحلیل هوشمند داده‌های سامانه جهت بیماریابی فعال و شناسایی بیماران پرخطر."
+      ]
+    },
+    "د1-1": {
+      0: [
+        "تشکیل کارگروه عدالت در سلامت با مشارکت دهیاری‌ها و ارگان‌های برون‌بخشی شهرستان.",
+        "استخراج شاخص‌های کلیدی سلامت به تفکیک پهنه‌های جغرافیایی و مناطق محروم.",
+        "شناسایی دقیق جغرافیا و گروه‌های آسیب‌پذیر دارای نابرابری در بهره‌مندی از خدمات."
+      ],
+      1: [
+        "تدوین برنامه مداخله بومی برای کاهش نابرابری‌های اولویت‌دار سلامت در شهرستان.",
+        "تخصیص ترجیحی منابع، تجهیزات و اعتبارات عمرانی به مناطق کم‌برخوردار.",
+        "ارائه خدمات فعال تیم‌های سیار در مناطق فاقد مرکز بهداشت یا صعب‌العبور."
+      ],
+      2: [
+        "پایش سه‌ماهه میزان کاهش نابرابری در شاخص‌های کلیدی پوشش خدمات سلامت.",
+        "اخذ بازخورد مستقیم از گیرندگان خدمت در مناطق محروم جهت اصلاح فرایندها.",
+        "جلب مشارکت خیرین سلامت و نهادهای حمایتی جهت تامین تجهیزات مراکزی محروم."
+      ]
+    },
+    "F1-1": {
+      0: [
+        "تشکیل کارگروه عدالت در سلامت با مشارکت دهیاری‌ها و ارگان‌های برون‌بخشی شهرستان.",
+        "استخراج شاخص‌های کلیدی سلامت به تفکیک پهنه‌های جغرافیایی و مناطق محروم.",
+        "شناسایی دقیق جغرافیا و گروه‌های آسیب‌پذیر دارای نابرابری در بهره‌مندی از خدمات."
+      ],
+      1: [
+        "تدوین برنامه مداخله بومی برای کاهش نابرابری‌های اولویت‌دار سلامت در شهرستان.",
+        "تخصیص ترجیحی منابع، تجهیزات و اعتبارات عمرانی به مناطق کم‌برخوردار.",
+        "ارائه خدمات فعال تیم‌های سیار در مناطق فاقد مرکز بهداشت یا صعب‌العبور."
+      ],
+      2: [
+        "پایش سه‌ماهه میزان کاهش نابرابری در شاخص‌های کلیدی پوشش خدمات سلامت.",
+        "اخذ بازخورد مستقیم از گیرندگان خدمت در مناطق محروم جهت اصلاح فرایندها.",
+        "جلب مشارکت خیرین سلامت و نهادهای حمایتی جهت تامین تجهیزات مراکزی محروم."
+      ]
+    },
+    "D1-1": {
+      0: [
+        "ابلاغ بسته‌های خدمت مصوب سلامت به کلیه مراکز، پایگاه‌ها و خانه‌های بهداشت.",
+        "تامین فوری اقلام دارویی، ملزومات مصرفی و تجهیزات استاندارد مراقبت اولیه.",
+        "برنامه‌ریزی دهگردی منظم پزشک و تیم سلامت در مناطق روستایی و عشایری."
+      ],
+      1: [
+        "ساماندهی فراخوان فعال گروه‌های هدف (مادران، کودکان، سالمندان، بیماران مزمن).",
+        "پایش ماهانه درصد پوشش مراقبت‌های فعال و شناسایی نواقص واحدهای کم‌کار.",
+        "تعویض یا تعمیر تجهیزات فرسوده پزشکی در واحدهای ارائه خدمت محیطی."
+      ],
+      2: [
+        "رساندن پوشش مراقبت‌های فعال گروه‌های سنین حساس به بیش از ۹۰٪ در کل شهرستان.",
+        "ارزیابی مستمر میزان رضایت‌مندی مراجعین و خریداران خدمت در مراکز سلامت.",
+        "تقویت پیگیری خط اول بیماران نیازمند ارجاع و مراقبت‌های ویژه."
+      ]
+    },
+    "D1-5": {
+      0: [
+        "استخراج لیست اسامی بیماران غایب از مراقبت (دیابت، فشارخون، واکسیناسیون، مادران باردار).",
+        "ابلاغ وظیفه پیگیری تلفنی و حضوری غایبین به تمامی بهورزان و مراقبان سلامت.",
+        "طراحی فرم پیگیری اختصاصی غایبین با درج دقیق علت عدم مراجعه بیمار."
+      ],
+      1: [
+        "پیگیری فعال حداقل ۵۰٪ بیماران غایب ظرف مدت ۳۰ روز و ثبت نتیجه در سامانه.",
+        "تحلیل علل عدم مراجعه بیماران (دشواری مسیر، عدم آگاهی، نارضایتی و...) و اتخاذ تدبیر.",
+        "ارائه خدمات در ساعات شناور یا دهگردی سیار برای بیماران شاغل و صعب‌المسیر."
+      ],
+      2: [
+        "رساندن نرخ بازگرداندن بیماران غایب به چرخه مراقبت به بیش از ۸۰٪.",
+        "استقرار هشدار خودکار سامانه برای شناسایی بیماران در آستانه ترک مراقبت.",
+        "تشویق کتبی بهورزان و مراقبان سلامت دارای بالاترین بازدهی در پیگیری غایبین."
+      ]
+    }
+  };
+
+  const crKey = cr.id || cr.code;
+  if (SPECIFIC_STEPS[crKey] && SPECIFIC_STEPS[crKey][currentScore]) {
+    return SPECIFIC_STEPS[crKey][currentScore];
+  }
+
+  // Dynamic fallback steps based on criterion info & missing evidences
+  const missingE = cr.evidences ? cr.evidences.filter(e => !state.evidence[e.code]) : [];
+  const missingText = missingE.length > 0 ? missingE.map(e => e.text).join(" و ") : "شواهد و مستندات پایه";
+
+  if (currentScore === 0) {
+    return [
+      `تشکیل جلسه اضطراری با مسئولین واحد و تدوین دستورالعمل اجرایی اختصاصی معیار «${cr.code}».`,
+      `تکمیل و استقرار مستندات پایه شامل: ${missingText}.`,
+      `ابلاغ رسمی مسئولیتهای اجرایی به پرسنل و تعیین مهلت یک‌ماهه برای ارزیابی مجدد.`
+    ];
+  } else if (currentScore === 1) {
+    return [
+      `نظام‌مند کردن فرایند اجرا و یکپارچه‌سازی شواهد سامانه‌ای و میدانی در کلیه مراکز تابعه.`,
+      `برگزاری کارگاه توجیهی و آموزشی برای پرسنل جهت رفع انحرافات اجرایی معیار «${cr.code}».`,
+      `ایجاد چک‌لیست پایش دوره‌ای ماهانه جهت اطمینان از استمرار اقدامات اولیه.`
+    ];
+  } else {
+    return [
+      `تکمیل ۱۰۰ درصدی شواهد و پوشش کامل تمامی واحدهای محیطی تحت پوشش شبکه.`,
+      `اجرای پایش کیفی و تحلیل آسیب‌شناسی فرایند جهت ارتقا به سطح ۳ (استقرار نظام‌مند).`,
+      `تدوین و اجرای اقدام اصلاحی (CAP) جهت نهادینه‌سازی و تضمین پایداری نتایج.`
+    ];
+  }
+}
+
 // Dedicated Criterion HTML Rendering Function
 function renderCriterionHTML(cr) {
   const currentScore = getCriterionScore(cr.id);
   const isCrit = CRITICAL_CRITERIA_CODES.includes(cr.code);
   const note = state.notes[cr.id] || "";
   const doneE = cr.evidences.filter(e => state.evidence[e.code]).length;
+  const recs = getOperationalRecommendations(cr, currentScore);
 
   return `
     <div class="criterion" data-crit-id="${cr.id}">
@@ -1051,6 +2189,23 @@ function renderCriterionHTML(cr) {
           `).join("")}
         </div>
       </div>
+
+      <!-- Smart Operational Recommendation System (Score < 3) -->
+      ${currentScore !== null && currentScore < 3 ? `
+        <div class="recommendation-box">
+          <div class="rec-title">
+            <span>💡 پیشنهادات هوشمند ارتقای سطح (۳ گام عملیاتی ویژه امتیاز ${fa(currentScore)}):</span>
+          </div>
+          <div class="rec-steps">
+            ${recs.map((step, idx) => `
+              <div class="rec-step">
+                <span class="rec-step-num">گام ${fa(idx + 1)}</span>
+                <span>${step}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
     </div>
   `;
 }
@@ -1087,21 +2242,50 @@ function bindCriterionEvents(parentEl) {
   });
 }
 
-function renderCompareContent() {
-  const container = document.getElementById("viewCompare");
-  const saves = JSON.parse(localStorage.getItem(SAVES_KEY) || "{}");
-  const names = Object.keys(saves);
-
-  container.innerHTML = `
-    <div class="section-head">
-      <h2>مقایسه نموداری و تحلیلی شبکه‌ها</h2>
-      <p>نمایش مقایسه‌ای عملکرد شبکه‌ها بر اساس امتیازات کسب‌شده در محورهای مختلف.</p>
-    </div>
-    <div class="chart-card">
-      <p style="font-size:13px;color:var(--ink-soft)">خودارزیابی‌های ذخیره‌شده: ${fa(names.length)} مورد</p>
+// Jalali Datepicker Builder
+document.getElementById("metaDate").addEventListener("click", () => {
+  const modal = document.getElementById("datePickerModal");
+  const body = document.getElementById("datePickerBody");
+  const year = 1404;
+  const monthNames = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+  
+  body.innerHTML = `
+    <div style="text-align:center">
+      <div style="font-weight:800;font-size:15px;margin-bottom:12px;color:var(--ink)">سال ${fa(year)}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">
+        ${monthNames.map((m, idx) => `
+          <button class="btn" onclick="selectJalaliMonth(${idx + 1}, '${m}')" style="justify-content:center;font-size:12px">${m}</button>
+        `).join("")}
+      </div>
+      <div id="jalaliDaysGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px"></div>
     </div>
   `;
-}
+
+  modal.classList.add("open");
+});
+
+window.selectJalaliMonth = function(mIdx, mName) {
+  const grid = document.getElementById("jalaliDaysGrid");
+  const daysInMonth = mIdx <= 6 ? 31 : (mIdx <= 11 ? 30 : 29);
+  
+  grid.innerHTML = Array.from({length: daysInMonth}, (_, i) => i + 1).map(d => `
+    <button class="btn primary date-day" onclick="confirmJalaliDate('۱۴۰۴/${String(mIdx).padStart(2,'0')}/${String(d).padStart(2,'0')}')" style="justify-content:center;padding:8px 4px;font-family:var(--font-code);font-size:12px">
+      ${fa(d)}
+    </button>
+  `).join("");
+};
+
+window.confirmJalaliDate = function(dateStr) {
+  state.meta.date = dateStr;
+  persistState();
+  document.getElementById("metaDate").value = dateStr;
+  document.getElementById("datePickerModal").classList.remove("open");
+  showToast(`تاریخ ارزیابی: ${dateStr}`);
+};
+
+document.getElementById("btnCloseDatePicker").addEventListener("click", () => {
+  document.getElementById("datePickerModal").classList.remove("open");
+});
 
 // Header & Input Listeners
 document.getElementById("metaNetwork").addEventListener("input", e => { state.meta.network = e.target.value; persistState(); });
@@ -1214,13 +2398,282 @@ document.getElementById("jsonFileInput").addEventListener("change", e => {
   reader.readAsText(file);
 });
 
+// Executive Report Generator for Management
+window.renderExecutiveReportPaper = function(filterMode = "all") {
+  const paper = document.getElementById("reportPaperArea");
+  if (!paper) return;
+
+  const netName = state.meta.network || "شبکه بهداشت و درمان نمونه";
+  const evalName = state.meta.evaluator || "تعیین‌نشده";
+  const evalDate = state.meta.date || "۱۴۰۴/۰۵/۱۸";
+  const todayStr = new Date().toLocaleDateString('fa-IR');
+
+  const overallPct = getOverallScorePct();
+  const band = getBandForPct(overallPct);
+
+  // Gather criteria stats
+  let totalCriteriaCount = 0;
+  let scoredCount = 0;
+  let totalEvidencesCount = 0;
+  let verifiedEvidencesCount = 0;
+
+  ALL_AXES.forEach(axis => {
+    axis.components.forEach(comp => {
+      comp.criteria.forEach(cr => {
+        totalCriteriaCount++;
+        const lvl = state.levels[cr.id];
+        if (lvl !== undefined && lvl !== null) scoredCount++;
+
+        cr.evidences.forEach((ev, idx) => {
+          totalEvidencesCount++;
+          if (state.evidence[`${cr.id}_${idx}`]) verifiedEvidencesCount++;
+        });
+      });
+    });
+  });
+
+  const progressPct = Math.round((scoredCount / (totalCriteriaCount || 1)) * 100);
+
+  // Filter criteria for detailed log
+  let displayCriteria = [];
+  ALL_AXES.forEach(axis => {
+    axis.components.forEach(comp => {
+      comp.criteria.forEach(cr => {
+        const lvl = state.levels[cr.id];
+        const isCrit = CRITICAL_CRITERIA_CODES.includes(cr.code);
+        let include = false;
+
+        if (filterMode === "all") include = true;
+        else if (filterMode === "critical" && isCrit) include = true;
+        else if (filterMode === "weaknesses" && (lvl === undefined || lvl === null || lvl < 3)) include = true;
+        else if (filterMode === "scored" && (lvl !== undefined && lvl !== null)) include = true;
+
+        if (include) {
+          displayCriteria.push({ axis, comp, cr, lvl });
+        }
+      });
+    });
+  });
+
+  paper.innerHTML = `
+    <!-- Official Letterhead -->
+    <div class="report-official-head">
+      <span class="emblem">🏛️</span>
+      <h3>جمهوری اسلامی ایران - وزارت بهداشت، درمان و آموزش پزشکی</h3>
+      <h2>گزارش جامع خودارزیابی و پایش عملکرد خدمات اولیه سلامت (PAM-PHC)</h2>
+      <h3>ارزیابی جامع عملکرد، سطح استقرار و شواهد میدانی شبکه بهداشت و درمان</h3>
+    </div>
+
+    <!-- Metadata Section -->
+    <div class="report-meta-grid">
+      <div class="report-meta-item">
+        <label>نام شبکه بهداشت و درمان:</label>
+        <span>${netName}</span>
+      </div>
+      <div class="report-meta-item">
+        <label>ارزیاب / ممیز ارشد:</label>
+        <span>${evalName}</span>
+      </div>
+      <div class="report-meta-item">
+        <label>تاریخ ارزیابی میدانی:</label>
+        <span>${evalDate}</span>
+      </div>
+      <div class="report-meta-item">
+        <label>تاریخ صدور این گزارش:</label>
+        <span>${fa(todayStr)}</span>
+      </div>
+    </div>
+
+    <!-- Executive Summary Cards -->
+    <div class="report-exec-summary">
+      <div class="report-exec-card">
+        <div class="lbl">درصد امتیاز کلی وزنی</div>
+        <div class="val" style="color:var(--brass)">${overallPct === null ? '—' : fa(overallPct) + '٪'}</div>
+        <div style="font-size:11px;color:#64748b">بر مبنای کلیه محورهای فعال</div>
+      </div>
+      <div class="report-exec-card">
+        <div class="lbl">رتبه و سطح عملکرد</div>
+        <div class="val" style="font-size:16px">${band.label}</div>
+        <div style="font-size:11px;color:#64748b">طبقه عملکردی شبکه</div>
+      </div>
+      <div class="report-exec-card">
+        <div class="lbl">پیشرفت ارزیابی معیارها</div>
+        <div class="val">${fa(scoredCount)} / ${fa(totalCriteriaCount)}</div>
+        <div style="font-size:11px;color:#64748b">${fa(progressPct)}٪ از معیارها تکمیل شده</div>
+      </div>
+      <div class="report-exec-card">
+        <div class="lbl">تحقق شواهد سامانه‌ای/میدانی</div>
+        <div class="val" style="color:var(--sage)">${fa(verifiedEvidencesCount)} / ${fa(totalEvidencesCount)}</div>
+        <div style="font-size:11px;color:#64748b">شواهد مورد تایید ارزیاب</div>
+      </div>
+    </div>
+
+    <!-- Table 1: Axes Summary -->
+    <h3 style="font-size:14px;font-weight:800;margin:20px 0 10px;border-right:3px solid var(--brass);padding-right:8px;color:#0f172a">
+      ۱. جدول وضعیت عملکرد به تفکیک محورهای ارزیابی
+    </h3>
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th style="width:40px">کد</th>
+          <th>عنوان محور ارزیابی</th>
+          <th style="width:70px">وزن (٪)</th>
+          <th style="width:90px">امتیاز کسب‌شده</th>
+          <th style="width:110px">سطح عملکرد</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${ALL_AXES.map(axis => {
+          const meta = AXES_META.find(m => m.id === axis.id);
+          const score = getAxisScorePct(axis);
+          const b = getBandForPct(score);
+          return `
+            <tr>
+              <td style="font-family:var(--font-code);font-weight:700;text-align:center">${axis.code}</td>
+              <td style="font-weight:700">${axis.title}</td>
+              <td style="font-family:var(--font-code);text-align:center">${fa(meta ? meta.weight : 10)}٪</td>
+              <td style="font-family:var(--font-code);font-weight:800;text-align:center">${score === null ? '—' : fa(score) + '٪'}</td>
+              <td style="text-align:center">${b.label}</td>
+            </tr>
+          `;
+        }).join('')}
+      </tbody>
+    </table>
+
+    <!-- Table 2: Detailed Criteria Log -->
+    <h3 style="font-size:14px;font-weight:800;margin:24px 0 10px;border-right:3px solid var(--brass);padding-right:8px;color:#0f172a">
+      ۲. جزئیات ارزیابی معیارها و شواهد میدانی (${fa(displayCriteria.length)} معیار)
+    </h3>
+    ${displayCriteria.length === 0 ? `
+      <div style="padding:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;text-align:center;color:#64748b;font-size:12px">
+        هیچ معیاری با فیلتر انتخاب‌شده یافت نشد.
+      </div>
+    ` : displayCriteria.map(({ axis, comp, cr, lvl }, index) => {
+      const isCrit = CRITICAL_CRITERIA_CODES.includes(cr.code);
+      const lvlObj = lvl !== undefined && lvl !== null ? LEVELS.find(l => l.score === lvl) : null;
+      const note = state.notes[cr.id] || "";
+
+      return `
+        <div class="report-crit-card ${isCrit ? 'critical' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <span style="font-weight:800;font-size:13px;color:#0f172a">
+              ${fa(index + 1)}. [${cr.code}] ${cr.title}
+              ${isCrit ? '<span style="background:#ffe4e6;color:#be123c;font-size:10px;padding:2px 6px;border-radius:4px;margin-right:6px">معیار حیاتی</span>' : ''}
+            </span>
+            <span style="font-weight:700;font-size:12px;color:var(--brass)">
+              ${lvlObj ? `سطح ${fa(lvlObj.score)}: ${lvlObj.title}` : 'امتیازدهی‌نشده'}
+            </span>
+          </div>
+
+          <!-- Evidences -->
+          <div style="font-size:11.5px;color:#334155;margin:8px 0">
+            <b style="color:#0f172a;display:block;margin-bottom:4px">شواهد و مستندات ارزیابی:</b>
+            ${cr.evidences.map((ev) => {
+              const checked = !!state.evidence[ev.code];
+              return `
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
+                  <span style="color:${checked ? '#047857' : '#94a3b8'};font-size:13px">${checked ? '☑' : '☐'}</span>
+                  <span style="${checked ? 'font-weight:600' : 'color:#64748b'}">${ev.text}</span>
+                  <span style="font-size:10px;color:#94a3b8">(${ev.code})</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Notes -->
+          ${note ? `
+            <div style="font-size:11.5px;background:#f1f5f9;border-radius:6px;padding:8px;margin-top:6px;color:#1e293b">
+              <b>ملاحظات و شواهد ارزیاب:</b> ${note}
+            </div>
+          ` : ''}
+
+          <!-- Operational Recommendations for Score < 3 -->
+          ${lvl !== undefined && lvl !== null && lvl < 3 ? `
+            <div style="margin-top:8px;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:8px 12px">
+              <div style="font-weight:700;font-size:11.5px;color:#92400e;margin-bottom:4px">💡 ۳ گام عملیاتی پیشنهادی ارتقای سطح (ویژه امتیاز ${fa(lvl)}):</div>
+              ${getOperationalRecommendations(cr, lvl).map((step, idx) => `
+                <div style="font-size:11px;color:#78350f;margin-bottom:3px;line-height:1.4"><b>گام ${fa(idx + 1)}:</b> ${step}</div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('')}
+
+    <!-- Official Sign-off Block -->
+    <div class="report-signatures">
+      <div class="report-sign-box">
+        <b style="font-size:13px;color:#0f172a">نام و امضای ارزیاب / ممیز ارشد:</b>
+        <div style="margin-top:4px;font-size:12px;color:#475569">${evalName}</div>
+        <div class="report-sign-space"></div>
+        <div style="font-size:10px;color:#94a3b8;margin-top:4px">امضا و تاریخ تایید ارزیاب</div>
+      </div>
+      <div class="report-sign-box">
+        <b style="font-size:13px;color:#0f172a">تاییدیه ریاست / مدیریت شبکه بهداشت و درمان:</b>
+        <div style="margin-top:4px;font-size:12px;color:#475569">${netName}</div>
+        <div class="report-sign-space"></div>
+        <div style="font-size:10px;color:#94a3b8;margin-top:4px">امضا و مهر رسمی شبکه بهداشت</div>
+      </div>
+    </div>
+  `;
+};
+
+window.downloadReportHtml = function() {
+  const paperHtml = document.getElementById("reportPaperArea").innerHTML;
+  const fullDocument = `<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>گزارش خودارزیابی ${state.meta.network || 'شبکه بهداشت'}</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font-face@v1.0.0/font-face.css');
+  @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+  body { font-family: 'B Nazanin', 'BNazanin', 'Vazirmatn', sans-serif; background: #fff; color: #0f172a; padding: 40px; margin: 0; direction: rtl; text-align: right; font-size: 14px; line-height: 1.6; }
+  .report-official-head { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 16px; margin-bottom: 24px; }
+  .report-official-head h2 { font-size: 18px; margin: 4px 0; font-weight: 800; color: #0f172a; }
+  .report-official-head h3 { font-size: 14px; margin: 0; font-weight: 700; color: #334155; }
+  .report-meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin-bottom: 20px; }
+  .report-meta-item label { font-size: 11px; color: #64748b; font-weight: 600; display: block; }
+  .report-meta-item span { font-size: 13px; font-weight: 700; color: #0f172a; }
+  .report-exec-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  .report-exec-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #ffffff; }
+  .report-exec-card .lbl { font-size: 11px; color: #64748b; font-weight: 600; }
+  .report-exec-card .val { font-size: 20px; font-weight: 800; color: #0f172a; margin: 4px 0; }
+  .report-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 12px; }
+  .report-table th, .report-table td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: right; }
+  .report-table th { background: #f1f5f9; font-weight: 700; color: #1e293b; }
+  .report-crit-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; background: #fafafa; }
+  .report-crit-card.critical { border-right: 4px solid #be123c; }
+  .report-signatures { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 24px; border-top: 1px solid #cbd5e1; }
+  .report-sign-box { text-align: center; width: 42%; }
+  .report-sign-space { height: 60px; margin-top: 8px; border-bottom: 1px dashed #94a3b8; }
+  @media print { body { padding: 0; } .no-print { display: none; } }
+</style>
+</head>
+<body>
+${paperHtml}
+</body>
+</html>`;
+
+  const blob = new Blob([fullDocument], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `گزارش_خودارزیابی_${(state.meta.network || 'شبکه_بهداشت').replace(/\s+/g, '_')}.html`;
+  a.click();
+  showToast("فایل HTML گزارش دانلود شد.");
+};
+
 document.getElementById("btnPrint").addEventListener("click", () => {
-  window.print();
+  renderExecutiveReportPaper("all");
+  document.getElementById("reportModal").classList.add("open");
 });
 
-document.getElementById("btnCompare").addEventListener("click", () => {
-  activeTab = activeTab === "compare" ? "overview" : "compare";
-  renderApp();
+document.getElementById("btnCloseReport").addEventListener("click", () => {
+  document.getElementById("reportModal").classList.remove("open");
+});
+
+document.getElementById("reportFilterSelect").addEventListener("change", e => {
+  renderExecutiveReportPaper(e.target.value);
 });
 
 // Boot App
