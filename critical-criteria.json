@@ -1,0 +1,103 @@
+[
+  {
+    "id": "C1",
+    "title": "محرمانگی و حفاظت از اطلاعات سلامت",
+    "componentCodes": [
+      "3.2"
+    ],
+    "operationalCriteria": [
+      "r6-027"
+    ]
+  },
+  {
+    "id": "C2",
+    "title": "دسترسی به خدمات ضروری",
+    "componentCodes": [
+      "4.2"
+    ],
+    "operationalCriteria": [
+      "r6-038",
+      "r6-046"
+    ]
+  },
+  {
+    "id": "C3",
+    "title": "مدیریت رخدادهای ناایمن",
+    "componentCodes": [
+      "5.2"
+    ],
+    "operationalCriteria": [
+      "r6-019"
+    ]
+  },
+  {
+    "id": "C4",
+    "title": "آمادگی در بحران",
+    "componentCodes": [
+      "8.2"
+    ],
+    "operationalCriteria": []
+  },
+  {
+    "id": "C5",
+    "title": "مدیریت ارجاع بیماران پرخطر",
+    "componentCodes": [
+      "4.3"
+    ],
+    "operationalCriteria": [
+      "r6-039",
+      "r6-052"
+    ]
+  },
+  {
+    "id": "C6",
+    "title": "دسترسی به دارو و ملزومات حیاتی",
+    "componentCodes": [
+      "2.4"
+    ],
+    "operationalCriteria": [
+      "r6-015"
+    ]
+  },
+  {
+    "id": "C7",
+    "title": "رعایت حقوق و کرامت مراجعان",
+    "componentCodes": [
+      "7.1"
+    ],
+    "operationalCriteria": []
+  },
+  {
+    "id": "C8",
+    "title": "گزارش و پیگیری خطاهای جدی",
+    "componentCodes": [
+      "5.5"
+    ],
+    "operationalCriteria": []
+  },
+  {
+    "id": "C9",
+    "title": "ایمنی محیط و تجهیزات",
+    "componentCodes": [
+      "5.2",
+      "2.4"
+    ],
+    "operationalCriteria": [
+      "r6-014",
+      "r6-019"
+    ]
+  },
+  {
+    "id": "C10",
+    "title": "تداوم مراقبت از گروه‌های آسیب‌پذیر",
+    "componentCodes": [
+      "4.4",
+      "6.2"
+    ],
+    "operationalCriteria": [
+      "r6-041",
+      "r6-042",
+      "r6-044"
+    ]
+  }
+]

@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# PHCAssess — MVP
 
-# Run and deploy your AI Studio app
+سامانه آفلاین/استاتیک ارزیابی عملکرد خدمات اولیه سلامت بر پایه دو منبع پروژه:
 
-This contains everything you need to run your app locally.
+- `PHC-PAM.pdf`: هشت محور، ۴۰ مؤلفه، وزن محورها، سطح امتیاز ۰ تا ۵، طبقه‌بندی عملکرد و قواعد حیاتی.
+- `PHC performance Assessment R6.pdf`: ۵۴ معیار عملیاتی و ۳۷۰ شاهد ارزیابی (بارگذاری سامانه / بازدید میدانی).
 
-View your app in AI Studio: https://ai.studio/apps/fa40fe45-527d-4b37-ab10-14ed1db33df1
+## چهار بخش پایه پیاده‌سازی‌شده
 
-## Run Locally
+1. **لایه داده**: `data/phc-pam.json`, `data/criteria.json`, `data/scoring.json`, `data/critical-criteria.json`
+2. **داشبورد هشت‌محوره**: امتیاز وزن‌دار، پیشرفت، Radar، نوار محورها و هشدارهای حیاتی
+3. **صفحه ارزیابی معیار**: امتیاز ۰–۵، وضعیت شواهد، یادداشت، اقدام اصلاحی، مسئول/موعد و پیوست فایل با IndexedDB
+4. **گزارش نهایی**: امتیاز کل، سطح عملکرد، هشت محور، نقاط قوت، شکاف‌ها، اقدامات فوری، تاریخ ارزیابی مجدد و چاپ/PDF مرورگر
 
-**Prerequisites:**  Node.js
+## اجرا
 
+`index.html` را مستقیماً باز کنید. داده اصلی علاوه بر JSON، در `js/data.js` بسته‌بندی شده تا پروژه با `file://` هم اجرا شود.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+برای توسعه محلی:
+
+```bash
+python -m http.server 8080
+```
+
+سپس `http://localhost:8080` را باز کنید.
+
+## نکته روش‌شناسی
+
+کد/متن معیارها و شواهد R6 از فایل منبع نگهداری شده‌اند. اتصال هر معیار R6 به یکی از ۴۰ مؤلفه PHC-PAM یک **نگاشت اجرایی MVP** است و در `criteria.json` با `mappingType: "implementation_mapping"` مشخص شده است. این نگاشت باید در مرحله اعتبارسنجی دامنه با تیم تخصصی پروژه تأیید یا اصلاح شود.
+
+آستانه عددی «کیفیت داده» در PHC-PAM در منبع ارائه‌شده مشخص نشده؛ بنابراین موتور امتیازدهی برای آن آستانه خودکار اختراع نکرده است.

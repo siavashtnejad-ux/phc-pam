@@ -1,0 +1,479 @@
+{
+  "model": "PHC-PAM",
+  "axes": [
+    {
+      "id": 1,
+      "code": "1",
+      "title": "حکمرانی و رهبری",
+      "en": "Leadership and Governance",
+      "weight": 15,
+      "icon": "⚖️"
+    },
+    {
+      "id": 2,
+      "code": "2",
+      "title": "مدیریت منابع و توانمندسازها",
+      "en": "Resource and Enabler Management",
+      "weight": 12,
+      "icon": "👥"
+    },
+    {
+      "id": 3,
+      "code": "3",
+      "title": "نظام اطلاعات و بلوغ دیجیتال",
+      "en": "Information Systems and Digital Maturity",
+      "weight": 13,
+      "icon": "💻"
+    },
+    {
+      "id": 4,
+      "code": "4",
+      "title": "فرایندهای خدمت و یکپارچگی مراقبت",
+      "en": "Service Processes and Care Integration",
+      "weight": 16,
+      "icon": "🔗"
+    },
+    {
+      "id": 5,
+      "code": "5",
+      "title": "کیفیت، ایمنی و اثربخشی خدمات",
+      "en": "Quality, Safety and Effectiveness",
+      "weight": 16,
+      "icon": "🛡️"
+    },
+    {
+      "id": 6,
+      "code": "6",
+      "title": "سلامت جمعیت و عدالت در سلامت",
+      "en": "Population Health and Health Equity",
+      "weight": 13,
+      "icon": "🌍"
+    },
+    {
+      "id": 7,
+      "code": "7",
+      "title": "پاسخگویی اجتماعی و مردم‌محوری",
+      "en": "Social Accountability and People-Centeredness",
+      "weight": 8,
+      "icon": "🤝"
+    },
+    {
+      "id": 8,
+      "code": "8",
+      "title": "تاب‌آوری و مدیریت خطر",
+      "en": "Resilience and Risk Management",
+      "weight": 7,
+      "icon": "🚨"
+    }
+  ],
+  "components": [
+    {
+      "code": "1.1",
+      "axisId": 1,
+      "title": "جهت‌گیری راهبردی و برنامه‌ریزی",
+      "assessmentGoal": "سنجش هم‌سویی برنامه‌ها با نیازهای جمعیت، اسناد بالادستی و اولویت‌های محلی",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-001",
+        "r6-002"
+      ]
+    },
+    {
+      "code": "1.2",
+      "axisId": 1,
+      "title": "تصمیم‌گیری داده‌محور",
+      "assessmentGoal": "سنجش استفاده واقعی از داده در تشخیص مسئله، تعیین اولویت و انتخاب مداخله",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-004"
+      ]
+    },
+    {
+      "code": "1.3",
+      "axisId": 1,
+      "title": "پاسخگویی و پیگیری مدیریتی",
+      "assessmentGoal": "سنجش وجود مسئول مشخص، مصوبات قابل پیگیری و اقدامات اصلاحی مؤثر",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-003",
+        "r6-007",
+        "r6-008"
+      ]
+    },
+    {
+      "code": "1.4",
+      "axisId": 1,
+      "title": "مشارکت ذی‌نفعان و حکمرانی بین‌بخشی",
+      "assessmentGoal": "سنجش مشارکت واحدهای درون‌سازمانی، جامعه و بخش‌های خارج از سلامت",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-011"
+      ]
+    },
+    {
+      "code": "1.5",
+      "axisId": 1,
+      "title": "مدیریت عملکرد و یادگیری سازمانی",
+      "assessmentGoal": "سنجش تبدیل نتایج ارزیابی به یادگیری، اصلاح و بهبود مستمر",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-006",
+        "r6-009",
+        "r6-010"
+      ]
+    },
+    {
+      "code": "2.1",
+      "axisId": 2,
+      "title": "مدیریت و توزیع نیروی انسانی",
+      "assessmentGoal": "تناسب تعداد، مهارت، انگیزش و توزیع کارکنان با بار خدمت و نیاز جمعیت",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-016",
+        "r6-017"
+      ]
+    },
+    {
+      "code": "2.2",
+      "axisId": 2,
+      "title": "توانمندسازی و توسعه کارکنان",
+      "assessmentGoal": "پیوند آموزش با شکاف عملکرد و نیاز واقعی خدمت",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-018"
+      ]
+    },
+    {
+      "code": "2.3",
+      "axisId": 2,
+      "title": "مدیریت منابع مالی",
+      "assessmentGoal": "تخصیص منابع بر مبنای اولویت، کارایی و عدالت",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-013"
+      ]
+    },
+    {
+      "code": "2.4",
+      "axisId": 2,
+      "title": "زیرساخت، تجهیزات و ملزومات",
+      "assessmentGoal": "کفایت، ایمنی، نگهداشت و دسترس‌پذیری منابع فیزیکی",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-014",
+        "r6-015"
+      ]
+    },
+    {
+      "code": "2.5",
+      "axisId": 2,
+      "title": "بهره‌وری و مدیریت اتلاف",
+      "assessmentGoal": "شناسایی و کاهش اتلاف زمان، هزینه، کاغذ، دوباره‌کاری و ظرفیت بلااستفاده",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": []
+    },
+    {
+      "code": "3.1",
+      "axisId": 3,
+      "title": "کیفیت داده",
+      "assessmentGoal": "کامل بودن، صحت، به‌موقع بودن، یکتایی و قابلیت اتکای داده‌ها",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-020",
+        "r6-021",
+        "r6-022",
+        "r6-023",
+        "r6-024",
+        "r6-025"
+      ]
+    },
+    {
+      "code": "3.2",
+      "axisId": 3,
+      "title": "حاکمیت و امنیت داده",
+      "assessmentGoal": "مسئولیت‌پذیری، سطح دسترسی، محرمانگی و حفاظت از اطلاعات",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-012",
+        "r6-026",
+        "r6-027"
+      ]
+    },
+    {
+      "code": "3.3",
+      "axisId": 3,
+      "title": "یکپارچگی سامانه‌ها و فرایندها",
+      "assessmentGoal": "کاهش ثبت‌های موازی، اتصال اطلاعات و قابلیت تبادل داده",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": []
+    },
+    {
+      "code": "3.4",
+      "axisId": 3,
+      "title": "تحلیل و استفاده از داده",
+      "assessmentGoal": "تبدیل داده خام به تحلیل، هشدار، تصمیم و اقدام",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-028",
+        "r6-029"
+      ]
+    },
+    {
+      "code": "3.5",
+      "axisId": 3,
+      "title": "بلوغ دیجیتال و حذف اتلاف کاغذی",
+      "assessmentGoal": "توسعه فرایندهای دیجیتال، کاهش کاغذ و افزایش ردیابی‌پذیری",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-030"
+      ]
+    },
+    {
+      "code": "4.1",
+      "axisId": 4,
+      "title": "شناسایی و پوشش فعال جمعیت",
+      "assessmentGoal": "ثبت و پوشش فعال گروه‌های هدف و افراد در معرض خطر",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-038",
+        "r6-050",
+        "r6-051"
+      ]
+    },
+    {
+      "code": "4.2",
+      "axisId": 4,
+      "title": "دسترسی و جامعیت خدمت",
+      "assessmentGoal": "دسترسی جغرافیایی، زمانی، مالی و فرهنگی به خدمت مناسب",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-046"
+      ]
+    },
+    {
+      "code": "4.3",
+      "axisId": 4,
+      "title": "نظام ارجاع و بازارجاع",
+      "assessmentGoal": "تداوم مسیر مراقبت میان سطح اول و سطوح بالاتر",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-039",
+        "r6-052"
+      ]
+    },
+    {
+      "code": "4.4",
+      "axisId": 4,
+      "title": "پیگیری و تداوم مراقبت",
+      "assessmentGoal": "جلوگیری از رهاشدگی مراقبت و پیگیری گروه‌های پرخطر",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-041",
+        "r6-042"
+      ]
+    },
+    {
+      "code": "4.5",
+      "axisId": 4,
+      "title": "یکپارچگی خدمات و هماهنگی تیمی",
+      "assessmentGoal": "ارائه خدمت جامع و هماهنگ درون و بین واحدها",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-045",
+        "r6-048"
+      ]
+    },
+    {
+      "code": "5.1",
+      "axisId": 5,
+      "title": "مدیریت کیفیت خدمات",
+      "assessmentGoal": "اجرای استانداردها، ممیزی، بهبود مستمر و کنترل تغییرات",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": []
+    },
+    {
+      "code": "5.2",
+      "axisId": 5,
+      "title": "ایمنی مراجعان و کارکنان",
+      "assessmentGoal": "شناسایی، گزارش، تحلیل و پیشگیری از رخدادهای ناایمن",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-019"
+      ]
+    },
+    {
+      "code": "5.3",
+      "axisId": 5,
+      "title": "اثربخشی مداخلات",
+      "assessmentGoal": "سنجش اثر واقعی برنامه‌ها بر شاخص‌های مورد انتظار",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-031"
+      ]
+    },
+    {
+      "code": "5.4",
+      "axisId": 5,
+      "title": "رعایت استانداردهای فنی و حرفه‌ای",
+      "assessmentGoal": "انطباق خدمت با راهنماها، دستورالعمل‌ها و الزامات حرفه‌ای",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-040",
+        "r6-049"
+      ]
+    },
+    {
+      "code": "5.5",
+      "axisId": 5,
+      "title": "یادگیری از خطا و اقدام اصلاحی",
+      "assessmentGoal": "تبدیل رخداد و شکایت به تحلیل علت و اصلاح پایدار",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": []
+    },
+    {
+      "code": "6.1",
+      "axisId": 6,
+      "title": "شناخت و تحلیل وضعیت سلامت جمعیت",
+      "assessmentGoal": "استفاده از پروفایل جمعیتی، اپیدمیولوژیک و اجتماعی منطقه",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-032"
+      ]
+    },
+    {
+      "code": "6.2",
+      "axisId": 6,
+      "title": "شناسایی گروه‌های آسیب‌پذیر",
+      "assessmentGoal": "شناسایی افراد و مناطق دارای خطر یا محرومیت بیشتر",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-044"
+      ]
+    },
+    {
+      "code": "6.3",
+      "axisId": 6,
+      "title": "مدیریت نابرابری‌های سلامت",
+      "assessmentGoal": "تحلیل شکاف، تخصیص هدفمند منابع و پایش کاهش نابرابری",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-034",
+        "r6-035"
+      ]
+    },
+    {
+      "code": "6.4",
+      "axisId": 6,
+      "title": "مداخلات مبتنی بر نیاز",
+      "assessmentGoal": "طراحی و اجرای برنامه بر اساس مسئله واقعی جمعیت",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-033"
+      ]
+    },
+    {
+      "code": "6.5",
+      "axisId": 6,
+      "title": "پایش پیامدهای جمعیتی",
+      "assessmentGoal": "سنجش تغییرات سلامت و عدالت در طول زمان",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-036",
+        "r6-037"
+      ]
+    },
+    {
+      "code": "7.1",
+      "axisId": 7,
+      "title": "احترام به حقوق، کرامت و محرمانگی",
+      "assessmentGoal": "رعایت حقوق مراجعان و حفاظت از اطلاعات آنان",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": []
+    },
+    {
+      "code": "7.2",
+      "axisId": 7,
+      "title": "تجربه، رضایت و بازخورد مردم",
+      "assessmentGoal": "دریافت، تحلیل و استفاده از صدای مردم برای بهبود",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-043"
+      ]
+    },
+    {
+      "code": "7.3",
+      "axisId": 7,
+      "title": "پاسخ به شکایات و پیشنهادها",
+      "assessmentGoal": "رسیدگی به‌موقع، منصفانه و قابل پیگیری به شکایات",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": []
+    },
+    {
+      "code": "7.4",
+      "axisId": 7,
+      "title": "مشارکت جامعه و بین‌بخشی",
+      "assessmentGoal": "نقش‌آفرینی واقعی جامعه، شوراها و نهادهای محلی",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-047"
+      ]
+    },
+    {
+      "code": "7.5",
+      "axisId": 7,
+      "title": "پاسخگویی نسبت به نیازهای محلی",
+      "assessmentGoal": "تطبیق برنامه‌ها و خدمات با نیازها و اولویت‌های جامعه",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-053",
+        "r6-054"
+      ]
+    },
+    {
+      "code": "8.1",
+      "axisId": 8,
+      "title": "شناسایی و تحلیل خطر",
+      "assessmentGoal": "شناسایی مخاطرات طبیعی، زیستی، اجتماعی، فناورانه و عملیاتی",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": [
+        "r6-005"
+      ]
+    },
+    {
+      "code": "8.2",
+      "axisId": 8,
+      "title": "آمادگی و برنامه‌ریزی بحران",
+      "assessmentGoal": "وجود برنامه‌های عملیاتی، سناریوها و نقش‌های مشخص",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": []
+    },
+    {
+      "code": "8.3",
+      "axisId": 8,
+      "title": "تداوم خدمات ضروری",
+      "assessmentGoal": "حفظ دسترسی به خدمات حیاتی در زمان بحران",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": []
+    },
+    {
+      "code": "8.4",
+      "axisId": 8,
+      "title": "هماهنگی و فرماندهی حادثه",
+      "assessmentGoal": "ارتباط مؤثر درون‌سازمانی و بین‌بخشی در بحران",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": []
+    },
+    {
+      "code": "8.5",
+      "axisId": 8,
+      "title": "بازیابی، یادگیری و اصلاح پس از بحران",
+      "assessmentGoal": "استخراج درس‌آموخته‌ها و اصلاح برنامه‌ها پس از رویداد",
+      "source": "PHC-PAM.pdf",
+      "operationalCriteria": []
+    }
+  ],
+  "sourceNotes": {
+    "componentSource": "PHC-PAM.pdf pages 9–16",
+    "mappingNote": "اتصال معیارهای R6 به مؤلفه‌های PHC-PAM یک نگاشت اجرایی در این نمونه نرم‌افزار است؛ کد، عنوان و شواهد R6 بدون تغییر مفهومی نگهداری شده‌اند."
+  }
+}
