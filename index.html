@@ -8,6 +8,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+@font-face {
+  font-family: 'B Nazanin';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font-face@v1.0.0/fonts/BNazanin.woff2') format('woff2'),
+       url('https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font-face@v1.0.0/fonts/BNazanin.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font-face@v1.0.0/fonts/BNazanin.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'B Nazanin';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font-face@v1.0.0/fonts/BNazanin-Bold.woff2') format('woff2'),
+       url('https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font-face@v1.0.0/fonts/BNazanin-Bold.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font-face@v1.0.0/fonts/BNazanin-Bold.ttf') format('truetype');
+}
+
 /* =========================================================================
    PAM-PHC Self-Assessment — Single HTML File Stylesheet
    Design direction: "پرونده رسمی حکمرانی" — دفتر ثبت اداری/ممیزی سلامت
@@ -37,7 +56,7 @@
 
   --radius: 12px;
   --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 4px 16px -4px rgba(15,23,42,0.08);
-  --font-ui: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: 'B Nazanin', 'BNazanin', 'Vazirmatn', -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
   --font-code: 'JetBrains Mono', monospace;
 }
 
@@ -295,6 +314,53 @@ main { padding: 28px 0 60px; flex: 1; }
 .level-opt[data-score="5"][data-selected="true"] { background: #0f766e; }
 .curr-badge { font-family: var(--font-code); font-size: 11px; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 2px 8px; border-radius: 6px; }
 
+/* Smart Operational Recommendation Box */
+.recommendation-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 14px;
+  animation: fadeIn 0.25s ease-in-out;
+}
+.recommendation-box .rec-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 10px;
+}
+.recommendation-box .rec-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.recommendation-box .rec-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  color: #78350f;
+  line-height: 1.5;
+  background: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #fef3c7;
+}
+.recommendation-box .rec-step-num {
+  font-family: var(--font-code);
+  font-weight: 800;
+  font-size: 11px;
+  background: #d97706;
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
 /* Modals & Toast */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,0.6);
@@ -330,10 +396,141 @@ main { padding: 28px 0 60px; flex: 1; }
 .compare-summary-card .sw { width: 12px; height: 12px; border-radius: 50%; }
 .chart-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 20px; }
 
+/* Executive Report Modal & Print Paper Styling */
+.modal-card.report-modal-card {
+  max-width: 960px;
+  width: 95%;
+  max-height: 92vh;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.report-modal-header {
+  padding: 12px 20px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.report-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  background: #f1f5f9;
+  flex: 1;
+}
+.report-paper {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  border-radius: 8px;
+  padding: 40px;
+  color: #0f172a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.report-official-head {
+  text-align: center;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+.report-official-head .emblem { font-size: 32px; margin-bottom: 4px; display: block; }
+.report-official-head h2 { font-size: 17px; font-weight: 800; margin: 4px 0; color: #0f172a; }
+.report-official-head h3 { font-size: 13px; font-weight: 700; margin: 0; color: #475569; }
+
+.report-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 20px;
+}
+.report-meta-item label { font-size: 11px; color: #64748b; font-weight: 600; display: block; margin-bottom: 2px; }
+.report-meta-item span { font-size: 13px; font-weight: 700; color: #0f172a; }
+
+.report-exec-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.report-exec-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: #ffffff;
+}
+.report-exec-card .lbl { font-size: 11px; color: #64748b; font-weight: 600; }
+.report-exec-card .val { font-size: 20px; font-family: var(--font-code); font-weight: 800; color: #0f172a; margin: 4px 0; }
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+  font-size: 12.5px;
+}
+.report-table th, .report-table td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+  text-align: right;
+}
+.report-table th { background: #f1f5f9; font-weight: 700; color: #1e293b; }
+
+.report-crit-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #fafafa;
+}
+.report-crit-card.critical { border-right: 4px solid #be123c; }
+
+.report-signatures {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid #cbd5e1;
+}
+.report-sign-box {
+  text-align: center;
+  width: 42%;
+}
+.report-sign-space {
+  height: 55px;
+  margin-top: 8px;
+  border-bottom: 1px dashed #94a3b8;
+}
+
 @media print {
-  .toolbar, .axis-nav, .btn-row, .modal-overlay { display: none !important; }
-  .component-body { display: block !important; }
-  body { background: #ffffff !important; color: #000000 !important; }
+  body > *:not(#reportModal) { display: none !important; }
+  .toolbar, .axis-nav, .site-header, .site-footer, #toast { display: none !important; }
+  .modal-overlay#reportModal {
+    position: absolute !important;
+    left: 0 !important; top: 0 !important;
+    width: 100% !important; height: auto !important;
+    background: none !important;
+    display: block !important; opacity: 1 !important; visibility: visible !important;
+  }
+  .modal-card.report-modal-card {
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-height: none !important;
+  }
+  .report-modal-header, .no-print { display: none !important; }
+  .report-modal-body { padding: 0 !important; background: none !important; overflow: visible !important; }
+  .report-paper { box-shadow: none !important; border: none !important; padding: 0 !important; }
+  body { background: #ffffff !important; color: #000000 !important; font-size: 11pt !important; }
+  .page-break { page-break-before: always; }
 }
 </style>
 </head>
@@ -376,7 +573,7 @@ main { padding: 28px 0 60px; flex: 1; }
       <button class="btn ghost" id="btnExport">📥 خروجی JSON</button>
       <button class="btn ghost" id="btnImportTrigger">📤 ورودی JSON</button>
       <input type="file" id="jsonFileInput" accept=".json" style="display:none">
-      <button class="btn ghost" id="btnPrint">🖨️ چاپ گزارش</button>
+      <button class="btn primary" id="btnPrint">📄 گزارش مدیریتی / چاپ</button>
       <button class="btn gold" id="btnCompare">📊 مقایسه شبکه‌ها</button>
     </div>
     <div class="overall-chip">
@@ -461,6 +658,7 @@ main { padding: 28px 0 60px; flex: 1; }
         <button class="btn primary" data-filter="all">همه معیارها</button>
         <button class="btn" data-filter="unscored">امتیازدهی‌نشده</button>
         <button class="btn" data-filter="critical">معیارهای حیاتی (۵)</button>
+        <button class="btn" data-filter="weaknesses">💡 نقاط نیازمند ارتقا (امتیاز &lt; ۳)</button>
       </div>
 
       <div class="search-input-wrap">
@@ -498,6 +696,31 @@ main { padding: 28px 0 60px; flex: 1; }
       <button class="modal-close" id="btnCloseSaveLoad">✕</button>
     </div>
     <div class="modal-body" id="saveLoadBody"></div>
+  </div>
+</div>
+
+<!-- Executive Management Report Modal -->
+<div class="modal-overlay" id="reportModal">
+  <div class="modal-card report-modal-card">
+    <div class="report-modal-header no-print">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-weight:700;font-size:14px;color:var(--ink)">📄 پیش‌نمایش گزارش مدیریتی شبکه</span>
+        <select id="reportFilterSelect" style="font-family:var(--font-ui);font-size:12px;padding:4px 8px;border-radius:6px;border:1px solid var(--line)">
+          <option value="all">نمایش تمامی معیارها</option>
+          <option value="critical">فقط معیارهای حیاتی (۵)</option>
+          <option value="weaknesses">نقاط قابل بهبود (سطح &lt; ۳)</option>
+          <option value="scored">فقط معیارهای ارزیابی‌شده</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn primary" onclick="window.print()">🖨️ چاپ مستقیم / PDF</button>
+        <button class="btn gold" onclick="window.downloadReportHtml()">📥 دانلود فایل HTML</button>
+        <button class="modal-close" id="btnCloseReport">✕</button>
+      </div>
+    </div>
+    <div class="report-modal-body" id="reportModalBody">
+      <div class="report-paper" id="reportPaperArea"></div>
+    </div>
   </div>
 </div>
 
@@ -542,7 +765,7 @@ const AXES_META = [
   { id: "H", code: "ح", title: "تاب‌آوری و مدیریت خطر", weight: 7, status: "soon" }
 ];
 
-const CRITICAL_CRITERIA_CODES = ["الف5-1", "الف6-3", "ه1-1", "ه1-5", "ه3-4"];
+const CRITICAL_CRITERIA_CODES = ["الف1-1", "الف2-1", "د1-1", "ه1-1", "ه1-5"];
 
 // Axes Data
 const AXIS_A = {
@@ -920,6 +1143,7 @@ function renderSearchResults() {
 
         if (currentFilter === "unscored" && score !== null) match = false;
         if (currentFilter === "critical" && !isCrit) match = false;
+        if (currentFilter === "weaknesses" && (score === null || score >= 3)) match = false;
 
         if (match && query) {
           const tMatch = cr.title.toLowerCase().includes(query);
@@ -995,12 +1219,186 @@ function renderAxisContent() {
   bindCriterionEvents(compBox);
 }
 
+// Smart Deterministic Operational Recommendations Generator (Rule-based, No AI)
+function getOperationalRecommendations(cr, currentScore) {
+  if (currentScore === null || currentScore >= 3) return [];
+
+  const SPECIFIC_STEPS = {
+    "A1-1": {
+      0: [
+        "تشکیل کارگروه عملیاتی ویژه با حضور مدیر شبکه و تدوین سند راهبردی اولیه ظرف ۲ هفته.",
+        "استخراج نیم‌رخ سلامت شهرستان و اولویت‌بندی برنامه‌های سلامت مبتنی بر الگوی PAM-PHC.",
+        "تصویب سند راهبردی در شورای سلامت شهرستان و ابلاغ رسمی به کلیه مراکز و خانه‌های بهداشت."
+      ],
+      1: [
+        "یکپارچه‌سازی برنامه‌های عملیاتی پراکنده واحدها در قالب یک سند جامع با زمان‌بندی شفاف.",
+        "برگزاری دوره توجیهی شاخص‌های کلیدی برنامه برای تمامی روسای مراکز و مراقبان سلامت.",
+        "تعیین مسئول پایش اختصاصی برای هر یک از اهداف عملیاتی پنج‌گانه سند."
+      ],
+      2: [
+        "بازنگری و انطباق کامل اهداف عملیاتی با اعتبارات و منابع تخصیصی سال جاری شبکه.",
+        "استقرار چک‌لیست پایش سه‌ماهه میزان تحقق اهداف سند راهبردی در سطوح محیطی.",
+        "اجرای اقدامات اصلاحی فوری جهت رفع انحرافات شناسایی‌شده در پایش‌های میانی."
+      ]
+    },
+    "A2-1": {
+      0: [
+        "صدور ابلاغ رسمی اعضای کمیته مدیریت عملکرد و تنظیم تقویم سالانه برگزاری جلسات.",
+        "تدوین شیوه‌نامه استاندارد تنظیم صورتجلسات و پیگیری مصوبات مبتنی بر داده.",
+        "برگزاری اولین جلسه رسمی با دستورکار تحلیل چالش‌های ساختاری اولویت‌دار شبکه."
+      ],
+      1: [
+        "الزام واحدهای ستادی به ارائه گزارش‌های داده‌محور و سامانه‌ای در تمام جلسات کمیته.",
+        "ایجاد سیستم نرم‌افزاری یا دفتر رسمی پیگیری مصوبات با تعیین مسئول و مهلت اقدام.",
+        "ارزیابی درصد تحقق مصوبات جلسات قبل در ۵ دقیقه نخست هر جلسه جدید."
+      ],
+      2: [
+        "ارتقای تحلیل داده‌های عملکردی از توصیفی به تحلیل ریشه‌ای علت مشکلات (RCA).",
+        "ارسال بازخورد کتبی و منظم مصوبات و تحلیل عملکرد به تمامی مراکز محیطی تابعه.",
+        "استقرار نظام تشویق و تقدیر از مراکز برتر در میزان تحقق مصوبات مدیریت عملکرد."
+      ]
+    },
+    "B1-1": {
+      0: [
+        "احصای کامل و شفاف وضعیت موجود نیروی انسانی شاغل در تمام سطوح و مراکز شبکه.",
+        "تطبیق توزیع پرسنل با تشکیلات مصوب و ضوابط ابلاغی جهت شناسایی کمبودها.",
+        "تدوین برنامه اولویت‌دار توزیع عادلانه نیروی انسانی بر اساس بار خدمت و جمعیت."
+      ],
+      1: [
+        "تدوین فرایند رسمی ارزیابی صلاحیت حرفه‌ای قبل از به‌کارگیری نیروهای جدید.",
+        "تکمیل و به‌روزرسانی شناسنامه‌های شغلی و شرح وظایف کتبی برای کلیه رده‌ها.",
+        "طراحی سامانه یا بانک داده جامع آموزش‌های شغلی بدو و حین خدمت پرسنل."
+      ],
+      2: [
+        "تکمیل چینش نیروی انسانی در مناطق محروم و مرزی تحت پوشش شبکه بهداشت.",
+        "اجرای پایش‌های میدانی دوره‌ای جهت ارزیابی کیفیت ارائه خدمت توسط کارکنان.",
+        "پیاده‌سازی بسته انگیزشی و تسهیلات نگهداشت برای پرسنل مناطق کم‌برخوردار."
+      ]
+    },
+    "C1-1": {
+      0: [
+        "پایش زیرساخت‌های سخت‌افزاری، رایانه‌ای و اتصال اینترنت خانه‌ها و مراکز بهداشت.",
+        "برگزاری دوره بازآموزی سریع ثبت استاندارد داده‌ها در سامانه یکپارچه سلامت.",
+        "تعیین هدف‌گذاری و سهمیه روزانه ثبت اطلاعات برای بهورزان و مراقبان سلامت."
+      ],
+      1: [
+        "پایش مستمر روزانه میزان ثبت خدمت و شناسایی خانوارهای لکه‌گیری نشده.",
+        "اعزام تیم‌های سیار فراخوان جمعیت جهت تکمیل پرونده الکترونیک در مناطق حاشیه‌ای.",
+        "ممیزی دوره‌ای داده‌ها جهت ارتقای صحت و کیفیت ثبت اطلاعات سامانه‌ای."
+      ],
+      2: [
+        "ارتقای پوشش ثبت فعال پرونده الکترونیک به بالای ۹۵٪ برای تمامی گروه‌های سنی.",
+        "اجرای راستی‌آزمایی متقاطع بین داده‌های ثبت‌شده سامانه‌ای و بازرسی‌های میدانی.",
+        "تحلیل هوشمند داده‌های سامانه جهت بیماریابی فعال و شناسایی بیماران پرخطر."
+      ]
+    },
+    "د1-1": {
+      0: [
+        "تشکیل کارگروه عدالت در سلامت با مشارکت دهیاری‌ها و ارگان‌های برون‌بخشی شهرستان.",
+        "استخراج شاخص‌های کلیدی سلامت به تفکیک پهنه‌های جغرافیایی و مناطق محروم.",
+        "شناسایی دقیق جغرافیا و گروه‌های آسیب‌پذیر دارای نابرابری در بهره‌مندی از خدمات."
+      ],
+      1: [
+        "تدوین برنامه مداخله بومی برای کاهش نابرابری‌های اولویت‌دار سلامت در شهرستان.",
+        "تخصیص ترجیحی منابع، تجهیزات و اعتبارات عمرانی به مناطق کم‌برخوردار.",
+        "ارائه خدمات فعال تیم‌های سیار در مناطق فاقد مرکز بهداشت یا صعب‌العبور."
+      ],
+      2: [
+        "پایش سه‌ماهه میزان کاهش نابرابری در شاخص‌های کلیدی پوشش خدمات سلامت.",
+        "اخذ بازخورد مستقیم از گیرندگان خدمت در مناطق محروم جهت اصلاح فرایندها.",
+        "جلب مشارکت خیرین سلامت و نهادهای حمایتی جهت تامین تجهیزات مراکزی محروم."
+      ]
+    },
+    "F1-1": {
+      0: [
+        "تشکیل کارگروه عدالت در سلامت با مشارکت دهیاری‌ها و ارگان‌های برون‌بخشی شهرستان.",
+        "استخراج شاخص‌های کلیدی سلامت به تفکیک پهنه‌های جغرافیایی و مناطق محروم.",
+        "شناسایی دقیق جغرافیا و گروه‌های آسیب‌پذیر دارای نابرابری در بهره‌مندی از خدمات."
+      ],
+      1: [
+        "تدوین برنامه مداخله بومی برای کاهش نابرابری‌های اولویت‌دار سلامت در شهرستان.",
+        "تخصیص ترجیحی منابع، تجهیزات و اعتبارات عمرانی به مناطق کم‌برخوردار.",
+        "ارائه خدمات فعال تیم‌های سیار در مناطق فاقد مرکز بهداشت یا صعب‌العبور."
+      ],
+      2: [
+        "پایش سه‌ماهه میزان کاهش نابرابری در شاخص‌های کلیدی پوشش خدمات سلامت.",
+        "اخذ بازخورد مستقیم از گیرندگان خدمت در مناطق محروم جهت اصلاح فرایندها.",
+        "جلب مشارکت خیرین سلامت و نهادهای حمایتی جهت تامین تجهیزات مراکزی محروم."
+      ]
+    },
+    "D1-1": {
+      0: [
+        "ابلاغ بسته‌های خدمت مصوب سلامت به کلیه مراکز، پایگاه‌ها و خانه‌های بهداشت.",
+        "تامین فوری اقلام دارویی، ملزومات مصرفی و تجهیزات استاندارد مراقبت اولیه.",
+        "برنامه‌ریزی دهگردی منظم پزشک و تیم سلامت در مناطق روستایی و عشایری."
+      ],
+      1: [
+        "ساماندهی فراخوان فعال گروه‌های هدف (مادران، کودکان، سالمندان، بیماران مزمن).",
+        "پایش ماهانه درصد پوشش مراقبت‌های فعال و شناسایی نواقص واحدهای کم‌کار.",
+        "تعویض یا تعمیر تجهیزات فرسوده پزشکی در واحدهای ارائه خدمت محیطی."
+      ],
+      2: [
+        "رساندن پوشش مراقبت‌های فعال گروه‌های سنین حساس به بیش از ۹۰٪ در کل شهرستان.",
+        "ارزیابی مستمر میزان رضایت‌مندی مراجعین و خریداران خدمت در مراکز سلامت.",
+        "تقویت پیگیری خط اول بیماران نیازمند ارجاع و مراقبت‌های ویژه."
+      ]
+    },
+    "D1-5": {
+      0: [
+        "استخراج لیست اسامی بیماران غایب از مراقبت (دیابت، فشارخون، واکسیناسیون، مادران باردار).",
+        "ابلاغ وظیفه پیگیری تلفنی و حضوری غایبین به تمامی بهورزان و مراقبان سلامت.",
+        "طراحی فرم پیگیری اختصاصی غایبین با درج دقیق علت عدم مراجعه بیمار."
+      ],
+      1: [
+        "پیگیری فعال حداقل ۵۰٪ بیماران غایب ظرف مدت ۳۰ روز و ثبت نتیجه در سامانه.",
+        "تحلیل علل عدم مراجعه بیماران (دشواری مسیر، عدم آگاهی، نارضایتی و...) و اتخاذ تدبیر.",
+        "ارائه خدمات در ساعات شناور یا دهگردی سیار برای بیماران شاغل و صعب‌المسیر."
+      ],
+      2: [
+        "رساندن نرخ بازگرداندن بیماران غایب به چرخه مراقبت به بیش از ۸۰٪.",
+        "استقرار هشدار خودکار سامانه برای شناسایی بیماران در آستانه ترک مراقبت.",
+        "تشویق کتبی بهورزان و مراقبان سلامت دارای بالاترین بازدهی در پیگیری غایبین."
+      ]
+    }
+  };
+
+  const crKey = cr.id || cr.code;
+  if (SPECIFIC_STEPS[crKey] && SPECIFIC_STEPS[crKey][currentScore]) {
+    return SPECIFIC_STEPS[crKey][currentScore];
+  }
+
+  // Dynamic fallback steps based on criterion info & missing evidences
+  const missingE = cr.evidences ? cr.evidences.filter(e => !state.evidence[e.code]) : [];
+  const missingText = missingE.length > 0 ? missingE.map(e => e.text).join(" و ") : "شواهد و مستندات پایه";
+
+  if (currentScore === 0) {
+    return [
+      `تشکیل جلسه اضطراری با مسئولین واحد و تدوین دستورالعمل اجرایی اختصاصی معیار «${cr.code}».`,
+      `تکمیل و استقرار مستندات پایه شامل: ${missingText}.`,
+      `ابلاغ رسمی مسئولیتهای اجرایی به پرسنل و تعیین مهلت یک‌ماهه برای ارزیابی مجدد.`
+    ];
+  } else if (currentScore === 1) {
+    return [
+      `نظام‌مند کردن فرایند اجرا و یکپارچه‌سازی شواهد سامانه‌ای و میدانی در کلیه مراکز تابعه.`,
+      `برگزاری کارگاه توجیهی و آموزشی برای پرسنل جهت رفع انحرافات اجرایی معیار «${cr.code}».`,
+      `ایجاد چک‌لیست پایش دوره‌ای ماهانه جهت اطمینان از استمرار اقدامات اولیه.`
+    ];
+  } else {
+    return [
+      `تکمیل ۱۰۰ درصدی شواهد و پوشش کامل تمامی واحدهای محیطی تحت پوشش شبکه.`,
+      `اجرای پایش کیفی و تحلیل آسیب‌شناسی فرایند جهت ارتقا به سطح ۳ (استقرار نظام‌مند).`,
+      `تدوین و اجرای اقدام اصلاحی (CAP) جهت نهادینه‌سازی و تضمین پایداری نتایج.`
+    ];
+  }
+}
+
 // Dedicated Criterion HTML Rendering Function
 function renderCriterionHTML(cr) {
   const currentScore = getCriterionScore(cr.id);
   const isCrit = CRITICAL_CRITERIA_CODES.includes(cr.code);
   const note = state.notes[cr.id] || "";
   const doneE = cr.evidences.filter(e => state.evidence[e.code]).length;
+  const recs = getOperationalRecommendations(cr, currentScore);
 
   return `
     <div class="criterion" data-crit-id="${cr.id}">
@@ -1051,6 +1449,23 @@ function renderCriterionHTML(cr) {
           `).join("")}
         </div>
       </div>
+
+      <!-- Smart Operational Recommendation System (Score < 3) -->
+      ${currentScore !== null && currentScore < 3 ? `
+        <div class="recommendation-box">
+          <div class="rec-title">
+            <span>💡 پیشنهادات هوشمند ارتقای سطح (۳ گام عملیاتی ویژه امتیاز ${fa(currentScore)}):</span>
+          </div>
+          <div class="rec-steps">
+            ${recs.map((step, idx) => `
+              <div class="rec-step">
+                <span class="rec-step-num">گام ${fa(idx + 1)}</span>
+                <span>${step}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
     </div>
   `;
 }
@@ -1092,16 +1507,163 @@ function renderCompareContent() {
   const saves = JSON.parse(localStorage.getItem(SAVES_KEY) || "{}");
   const names = Object.keys(saves);
 
+  const currentNetName = state.meta.network || "شبکه جاری";
+  const currentOverall = getOverallScorePct();
+
+  const axesPerformance = ALL_AXES.map(axis => {
+    const meta = AXES_META.find(m => m.id === axis.id);
+    const score = getAxisScorePct(axis);
+    return {
+      id: axis.id,
+      code: axis.code,
+      title: axis.title,
+      weight: meta ? meta.weight : 10,
+      score: score === null ? 0 : score
+    };
+  });
+
   container.innerHTML = `
     <div class="section-head">
-      <h2>مقایسه نموداری و تحلیلی شبکه‌ها</h2>
-      <p>نمایش مقایسه‌ای عملکرد شبکه‌ها بر اساس امتیازات کسب‌شده در محورهای مختلف.</p>
+      <h2>📊 تحلیل و مقایسه تطبیقی عملکرد شبکه‌ها</h2>
+      <p>مقایسه شاخص‌های کلیدی عملکرد شبکه ارزیابی‌شده در برابر معیارها و ارزیابی‌های قبلی ذخیره‌شده.</p>
     </div>
+
+    <div class="compare-summary">
+      <div class="compare-summary-card">
+        <span style="font-size:11px;color:var(--ink-soft);font-weight:600">شبکه فعال</span>
+        <b style="font-size:16px;color:var(--ink)">${currentNetName}</b>
+        <span class="band-tag band-${getBandForPct(currentOverall).tone}" style="margin-top:4px">${getBandForPct(currentOverall).label} (${currentOverall === null ? '—' : fa(currentOverall) + '٪'})</span>
+      </div>
+      <div class="compare-summary-card">
+        <span style="font-size:11px;color:var(--ink-soft);font-weight:600">ارزیابی‌های پایش‌شده</span>
+        <b style="font-size:20px;font-family:var(--font-code)">${fa(names.length)}</b>
+        <span style="font-size:11px;color:var(--sage);font-weight:600">آماده مقایسه</span>
+      </div>
+      <div class="compare-summary-card">
+        <span style="font-size:11px;color:var(--ink-soft);font-weight:600">میانگین وزن کل محورها</span>
+        <b style="font-size:20px;font-family:var(--font-code);color:var(--brass)">۱۰۰٪</b>
+        <span style="font-size:11px;color:var(--ink-soft)">توزیع متوازن ۵ محور اصلی</span>
+      </div>
+    </div>
+
     <div class="chart-card">
-      <p style="font-size:13px;color:var(--ink-soft)">خودارزیابی‌های ذخیره‌شده: ${fa(names.length)} مورد</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+        <h3 style="font-size:15px;margin:0;font-weight:700">نمودار مقایسه‌ای امتیاز محورهای ارزیابی</h3>
+        ${names.length > 0 ? `
+          <div style="display:flex;align-items:center;gap:8px">
+            <label style="font-size:12px;color:var(--ink-soft)">مقایسه با:</label>
+            <select id="compareTargetSelect" style="font-family:var(--font-ui);font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff">
+              <option value="">میانگین استاندارد (۷۵٪)</option>
+              ${names.map(n => `<option value="${n}">${n}</option>`).join("")}
+            </select>
+          </div>
+        ` : ''}
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px" id="compareBarsContainer">
+        ${axesPerformance.map(item => `
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px">
+              <span>محور ${item.code}: ${item.title} (وزن ${fa(item.weight)}٪)</span>
+              <span style="font-family:var(--font-code);color:var(--brass)">${fa(item.score)}٪</span>
+            </div>
+            <div style="height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;position:relative">
+              <div style="height:100%;background:var(--brass);width:${item.score}%;border-radius:999px;transition:width 0.4s ease"></div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
     </div>
   `;
+
+  const targetSelect = document.getElementById("compareTargetSelect");
+  if (targetSelect) {
+    targetSelect.addEventListener("change", e => {
+      const selectedName = e.target.value;
+      const targetState = saves[selectedName];
+      const barsContainer = document.getElementById("compareBarsContainer");
+
+      barsContainer.innerHTML = axesPerformance.map(item => {
+        let targetScore = 75; // Standard benchmark
+        if (targetState) {
+          const axisObj = ALL_AXES.find(a => a.id === item.id);
+          if (axisObj) {
+            const compPcts = axisObj.components.map(c => {
+              const scores = c.criteria.map(cr => {
+                const val = targetState.levels ? targetState.levels[cr.id] : null;
+                return (val === undefined || val === null) ? null : val;
+              }).filter(s => s !== null);
+              if (!scores.length) return null;
+              return Math.round((scores.reduce((a,b)=>a+b,0) / (scores.length * 5)) * 100);
+            }).filter(p => p !== null);
+            if (compPcts.length) targetScore = Math.round(compPcts.reduce((a,b)=>a+b,0) / compPcts.length);
+          }
+        }
+
+        return `
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px">
+              <span>محور ${item.code}: ${item.title}</span>
+              <div style="font-family:var(--font-code);font-size:12px">
+                <span style="color:var(--brass)">جاری: ${fa(item.score)}٪</span> | 
+                <span style="color:var(--sage)">هدف: ${fa(targetScore)}٪</span>
+              </div>
+            </div>
+            <div style="height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden;position:relative;display:flex;flex-direction:column;gap:2px;padding:2px">
+              <div style="height:5px;background:var(--brass);width:${item.score}%;border-radius:999px;transition:width 0.4s ease"></div>
+              <div style="height:5px;background:var(--sage);width:${targetScore}%;border-radius:999px;transition:width 0.4s ease"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    });
+  }
 }
+
+// Jalali Datepicker Builder
+document.getElementById("metaDate").addEventListener("click", () => {
+  const modal = document.getElementById("datePickerModal");
+  const body = document.getElementById("datePickerBody");
+  const year = 1404;
+  const monthNames = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+  
+  body.innerHTML = `
+    <div style="text-align:center">
+      <div style="font-weight:800;font-size:15px;margin-bottom:12px;color:var(--ink)">سال ${fa(year)}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">
+        ${monthNames.map((m, idx) => `
+          <button class="btn" onclick="selectJalaliMonth(${idx + 1}, '${m}')" style="justify-content:center;font-size:12px">${m}</button>
+        `).join("")}
+      </div>
+      <div id="jalaliDaysGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px"></div>
+    </div>
+  `;
+
+  modal.classList.add("open");
+});
+
+window.selectJalaliMonth = function(mIdx, mName) {
+  const grid = document.getElementById("jalaliDaysGrid");
+  const daysInMonth = mIdx <= 6 ? 31 : (mIdx <= 11 ? 30 : 29);
+  
+  grid.innerHTML = Array.from({length: daysInMonth}, (_, i) => i + 1).map(d => `
+    <button class="btn primary date-day" onclick="confirmJalaliDate('۱۴۰۴/${String(mIdx).padStart(2,'0')}/${String(d).padStart(2,'0')}')" style="justify-content:center;padding:8px 4px;font-family:var(--font-code);font-size:12px">
+      ${fa(d)}
+    </button>
+  `).join("");
+};
+
+window.confirmJalaliDate = function(dateStr) {
+  state.meta.date = dateStr;
+  persistState();
+  document.getElementById("metaDate").value = dateStr;
+  document.getElementById("datePickerModal").classList.remove("open");
+  showToast(`تاریخ ارزیابی: ${dateStr}`);
+};
+
+document.getElementById("btnCloseDatePicker").addEventListener("click", () => {
+  document.getElementById("datePickerModal").classList.remove("open");
+});
 
 // Header & Input Listeners
 document.getElementById("metaNetwork").addEventListener("input", e => { state.meta.network = e.target.value; persistState(); });
@@ -1214,8 +1776,282 @@ document.getElementById("jsonFileInput").addEventListener("change", e => {
   reader.readAsText(file);
 });
 
+// Executive Report Generator for Management
+window.renderExecutiveReportPaper = function(filterMode = "all") {
+  const paper = document.getElementById("reportPaperArea");
+  if (!paper) return;
+
+  const netName = state.meta.network || "شبکه بهداشت و درمان نمونه";
+  const evalName = state.meta.evaluator || "تعیین‌نشده";
+  const evalDate = state.meta.date || "۱۴۰۴/۰۵/۱۸";
+  const todayStr = new Date().toLocaleDateString('fa-IR');
+
+  const overallPct = getOverallScorePct();
+  const band = getBandForPct(overallPct);
+
+  // Gather criteria stats
+  let totalCriteriaCount = 0;
+  let scoredCount = 0;
+  let totalEvidencesCount = 0;
+  let verifiedEvidencesCount = 0;
+
+  ALL_AXES.forEach(axis => {
+    axis.components.forEach(comp => {
+      comp.criteria.forEach(cr => {
+        totalCriteriaCount++;
+        const lvl = state.levels[cr.id];
+        if (lvl !== undefined && lvl !== null) scoredCount++;
+
+        cr.evidences.forEach((ev, idx) => {
+          totalEvidencesCount++;
+          if (state.evidence[`${cr.id}_${idx}`]) verifiedEvidencesCount++;
+        });
+      });
+    });
+  });
+
+  const progressPct = Math.round((scoredCount / (totalCriteriaCount || 1)) * 100);
+
+  // Filter criteria for detailed log
+  let displayCriteria = [];
+  ALL_AXES.forEach(axis => {
+    axis.components.forEach(comp => {
+      comp.criteria.forEach(cr => {
+        const lvl = state.levels[cr.id];
+        const isCrit = CRITICAL_CRITERIA_CODES.includes(cr.code);
+        let include = false;
+
+        if (filterMode === "all") include = true;
+        else if (filterMode === "critical" && isCrit) include = true;
+        else if (filterMode === "weaknesses" && (lvl === undefined || lvl === null || lvl < 3)) include = true;
+        else if (filterMode === "scored" && (lvl !== undefined && lvl !== null)) include = true;
+
+        if (include) {
+          displayCriteria.push({ axis, comp, cr, lvl });
+        }
+      });
+    });
+  });
+
+  paper.innerHTML = `
+    <!-- Official Letterhead -->
+    <div class="report-official-head">
+      <span class="emblem">🏛️</span>
+      <h3>جمهوری اسلامی ایران - وزارت بهداشت، درمان و آموزش پزشکی</h3>
+      <h2>گزارش جامع خودارزیابی و پایش عملکرد خدمات اولیه سلامت (PAM-PHC)</h2>
+      <h3>ارزیابی جامع عملکرد، سطح استقرار و شواهد میدانی شبکه بهداشت و درمان</h3>
+    </div>
+
+    <!-- Metadata Section -->
+    <div class="report-meta-grid">
+      <div class="report-meta-item">
+        <label>نام شبکه بهداشت و درمان:</label>
+        <span>${netName}</span>
+      </div>
+      <div class="report-meta-item">
+        <label>ارزیاب / ممیز ارشد:</label>
+        <span>${evalName}</span>
+      </div>
+      <div class="report-meta-item">
+        <label>تاریخ ارزیابی میدانی:</label>
+        <span>${evalDate}</span>
+      </div>
+      <div class="report-meta-item">
+        <label>تاریخ صدور این گزارش:</label>
+        <span>${fa(todayStr)}</span>
+      </div>
+    </div>
+
+    <!-- Executive Summary Cards -->
+    <div class="report-exec-summary">
+      <div class="report-exec-card">
+        <div class="lbl">درصد امتیاز کلی وزنی</div>
+        <div class="val" style="color:var(--brass)">${overallPct === null ? '—' : fa(overallPct) + '٪'}</div>
+        <div style="font-size:11px;color:#64748b">بر مبنای کلیه محورهای فعال</div>
+      </div>
+      <div class="report-exec-card">
+        <div class="lbl">رتبه و سطح عملکرد</div>
+        <div class="val" style="font-size:16px">${band.label}</div>
+        <div style="font-size:11px;color:#64748b">طبقه عملکردی شبکه</div>
+      </div>
+      <div class="report-exec-card">
+        <div class="lbl">پیشرفت ارزیابی معیارها</div>
+        <div class="val">${fa(scoredCount)} / ${fa(totalCriteriaCount)}</div>
+        <div style="font-size:11px;color:#64748b">${fa(progressPct)}٪ از معیارها تکمیل شده</div>
+      </div>
+      <div class="report-exec-card">
+        <div class="lbl">تحقق شواهد سامانه‌ای/میدانی</div>
+        <div class="val" style="color:var(--sage)">${fa(verifiedEvidencesCount)} / ${fa(totalEvidencesCount)}</div>
+        <div style="font-size:11px;color:#64748b">شواهد مورد تایید ارزیاب</div>
+      </div>
+    </div>
+
+    <!-- Table 1: Axes Summary -->
+    <h3 style="font-size:14px;font-weight:800;margin:20px 0 10px;border-right:3px solid var(--brass);padding-right:8px;color:#0f172a">
+      ۱. جدول وضعیت عملکرد به تفکیک محورهای ارزیابی
+    </h3>
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th style="width:40px">کد</th>
+          <th>عنوان محور ارزیابی</th>
+          <th style="width:70px">وزن (٪)</th>
+          <th style="width:90px">امتیاز کسب‌شده</th>
+          <th style="width:110px">سطح عملکرد</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${ALL_AXES.map(axis => {
+          const meta = AXES_META.find(m => m.id === axis.id);
+          const score = getAxisScorePct(axis);
+          const b = getBandForPct(score);
+          return `
+            <tr>
+              <td style="font-family:var(--font-code);font-weight:700;text-align:center">${axis.code}</td>
+              <td style="font-weight:700">${axis.title}</td>
+              <td style="font-family:var(--font-code);text-align:center">${fa(meta ? meta.weight : 10)}٪</td>
+              <td style="font-family:var(--font-code);font-weight:800;text-align:center">${score === null ? '—' : fa(score) + '٪'}</td>
+              <td style="text-align:center">${b.label}</td>
+            </tr>
+          `;
+        }).join('')}
+      </tbody>
+    </table>
+
+    <!-- Table 2: Detailed Criteria Log -->
+    <h3 style="font-size:14px;font-weight:800;margin:24px 0 10px;border-right:3px solid var(--brass);padding-right:8px;color:#0f172a">
+      ۲. جزئیات ارزیابی معیارها و شواهد میدانی (${fa(displayCriteria.length)} معیار)
+    </h3>
+    ${displayCriteria.length === 0 ? `
+      <div style="padding:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;text-align:center;color:#64748b;font-size:12px">
+        هیچ معیاری با فیلتر انتخاب‌شده یافت نشد.
+      </div>
+    ` : displayCriteria.map(({ axis, comp, cr, lvl }, index) => {
+      const isCrit = CRITICAL_CRITERIA_CODES.includes(cr.code);
+      const lvlObj = lvl !== undefined && lvl !== null ? LEVELS.find(l => l.score === lvl) : null;
+      const note = state.notes[cr.id] || "";
+
+      return `
+        <div class="report-crit-card ${isCrit ? 'critical' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <span style="font-weight:800;font-size:13px;color:#0f172a">
+              ${fa(index + 1)}. [${cr.code}] ${cr.title}
+              ${isCrit ? '<span style="background:#ffe4e6;color:#be123c;font-size:10px;padding:2px 6px;border-radius:4px;margin-right:6px">معیار حیاتی</span>' : ''}
+            </span>
+            <span style="font-weight:700;font-size:12px;color:var(--brass)">
+              ${lvlObj ? `سطح ${fa(lvlObj.score)}: ${lvlObj.title}` : 'امتیازدهی‌نشده'}
+            </span>
+          </div>
+
+          <!-- Evidences -->
+          <div style="font-size:11.5px;color:#334155;margin:8px 0">
+            <b style="color:#0f172a;display:block;margin-bottom:4px">شواهد و مستندات ارزیابی:</b>
+            ${cr.evidences.map((ev) => {
+              const checked = !!state.evidence[ev.code];
+              return `
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
+                  <span style="color:${checked ? '#047857' : '#94a3b8'};font-size:13px">${checked ? '☑' : '☐'}</span>
+                  <span style="${checked ? 'font-weight:600' : 'color:#64748b'}">${ev.text}</span>
+                  <span style="font-size:10px;color:#94a3b8">(${ev.code})</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Notes -->
+          ${note ? `
+            <div style="font-size:11.5px;background:#f1f5f9;border-radius:6px;padding:8px;margin-top:6px;color:#1e293b">
+              <b>ملاحظات و شواهد ارزیاب:</b> ${note}
+            </div>
+          ` : ''}
+
+          <!-- Operational Recommendations for Score < 3 -->
+          ${lvl !== undefined && lvl !== null && lvl < 3 ? `
+            <div style="margin-top:8px;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:8px 12px">
+              <div style="font-weight:700;font-size:11.5px;color:#92400e;margin-bottom:4px">💡 ۳ گام عملیاتی پیشنهادی ارتقای سطح (ویژه امتیاز ${fa(lvl)}):</div>
+              ${getOperationalRecommendations(cr, lvl).map((step, idx) => `
+                <div style="font-size:11px;color:#78350f;margin-bottom:3px;line-height:1.4"><b>گام ${fa(idx + 1)}:</b> ${step}</div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('')}
+
+    <!-- Official Sign-off Block -->
+    <div class="report-signatures">
+      <div class="report-sign-box">
+        <b style="font-size:13px;color:#0f172a">نام و امضای ارزیاب / ممیز ارشد:</b>
+        <div style="margin-top:4px;font-size:12px;color:#475569">${evalName}</div>
+        <div class="report-sign-space"></div>
+        <div style="font-size:10px;color:#94a3b8;margin-top:4px">امضا و تاریخ تایید ارزیاب</div>
+      </div>
+      <div class="report-sign-box">
+        <b style="font-size:13px;color:#0f172a">تاییدیه ریاست / مدیریت شبکه بهداشت و درمان:</b>
+        <div style="margin-top:4px;font-size:12px;color:#475569">${netName}</div>
+        <div class="report-sign-space"></div>
+        <div style="font-size:10px;color:#94a3b8;margin-top:4px">امضا و مهر رسمی شبکه بهداشت</div>
+      </div>
+    </div>
+  `;
+};
+
+window.downloadReportHtml = function() {
+  const paperHtml = document.getElementById("reportPaperArea").innerHTML;
+  const fullDocument = `<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>گزارش خودارزیابی ${state.meta.network || 'شبکه بهداشت'}</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font-face@v1.0.0/font-face.css');
+  @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+  body { font-family: 'B Nazanin', 'BNazanin', 'Vazirmatn', sans-serif; background: #fff; color: #0f172a; padding: 40px; margin: 0; direction: rtl; text-align: right; font-size: 14px; line-height: 1.6; }
+  .report-official-head { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 16px; margin-bottom: 24px; }
+  .report-official-head h2 { font-size: 18px; margin: 4px 0; font-weight: 800; color: #0f172a; }
+  .report-official-head h3 { font-size: 14px; margin: 0; font-weight: 700; color: #334155; }
+  .report-meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; margin-bottom: 20px; }
+  .report-meta-item label { font-size: 11px; color: #64748b; font-weight: 600; display: block; }
+  .report-meta-item span { font-size: 13px; font-weight: 700; color: #0f172a; }
+  .report-exec-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  .report-exec-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background: #ffffff; }
+  .report-exec-card .lbl { font-size: 11px; color: #64748b; font-weight: 600; }
+  .report-exec-card .val { font-size: 20px; font-weight: 800; color: #0f172a; margin: 4px 0; }
+  .report-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 12px; }
+  .report-table th, .report-table td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: right; }
+  .report-table th { background: #f1f5f9; font-weight: 700; color: #1e293b; }
+  .report-crit-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; background: #fafafa; }
+  .report-crit-card.critical { border-right: 4px solid #be123c; }
+  .report-signatures { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 24px; border-top: 1px solid #cbd5e1; }
+  .report-sign-box { text-align: center; width: 42%; }
+  .report-sign-space { height: 60px; margin-top: 8px; border-bottom: 1px dashed #94a3b8; }
+  @media print { body { padding: 0; } .no-print { display: none; } }
+</style>
+</head>
+<body>
+${paperHtml}
+</body>
+</html>`;
+
+  const blob = new Blob([fullDocument], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `گزارش_خودارزیابی_${(state.meta.network || 'شبکه_بهداشت').replace(/\s+/g, '_')}.html`;
+  a.click();
+  showToast("فایل HTML گزارش دانلود شد.");
+};
+
 document.getElementById("btnPrint").addEventListener("click", () => {
-  window.print();
+  renderExecutiveReportPaper("all");
+  document.getElementById("reportModal").classList.add("open");
+});
+
+document.getElementById("btnCloseReport").addEventListener("click", () => {
+  document.getElementById("reportModal").classList.remove("open");
+});
+
+document.getElementById("reportFilterSelect").addEventListener("change", e => {
+  renderExecutiveReportPaper(e.target.value);
 });
 
 document.getElementById("btnCompare").addEventListener("click", () => {
