@@ -1,0 +1,6 @@
+{
+  "name": "PAM-PHC Self-Assessment Tool",
+  "description": "ابزار خودارزیابی عملکرد شبکه بهداشت و درمان (PHC-PAM) با طراحی مدرن، ناوبری هوشمند، تحلیل داده‌ها و سنجش شواهد",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
