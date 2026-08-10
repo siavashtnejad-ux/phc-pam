@@ -1,5 +1,5 @@
 import { ALL_AXES, AXES_META, PERFORMANCE_BANDS } from '../data/phcData';
-import { AssessmentState, Axis, Component, Criterion, PerformanceBand } from '../types';
+import { AssessmentState, Axis, Component, Criterion, PerformanceBand } from '../data/types';
 
 export function getCriterionScore(criterionId: string, state: AssessmentState): number | null {
   const lvl = state.levels[criterionId];

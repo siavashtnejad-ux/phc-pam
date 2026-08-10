@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { AssessmentState } from '../types';
+import { AssessmentState } from '../data/types';
 import { getOverallScorePct, getBandForPct, getToneClasses } from '../utils/scoreCalculator';
 import { faNum } from '../utils/jalali';
 import { FolderOpen, X, Trash2, Calendar, User, Clock, Check } from 'lucide-react';

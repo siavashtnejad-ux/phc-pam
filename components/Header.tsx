@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AssessmentMeta } from '../types';
+import { AssessmentMeta } from '../data/types';
 import { JalaliModal } from './JalaliModal';
 import { Building2, UserCheck, Calendar, ShieldCheck } from 'lucide-react';
 

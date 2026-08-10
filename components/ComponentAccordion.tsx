@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Component, AssessmentState } from '../types';
+import { Component, AssessmentState } from '../data/types';
 import { CriterionCard } from './CriterionCard';
 import { getComponentScorePct, getBandForPct, getToneClasses } from '../utils/scoreCalculator';
 import { faNum } from '../utils/jalali';
