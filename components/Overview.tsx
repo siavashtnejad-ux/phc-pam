@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AssessmentState, FilterStatus } from '../types';
+import { AssessmentState, FilterStatus } from '../data/types';
 import { ALL_AXES, AXES_META, LEVELS } from '../data/phcData';
 import {
   getOverallScorePct,

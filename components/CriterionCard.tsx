@@ -1,5 +1,5 @@
 import React from 'react';
-import { Criterion, AssessmentState } from '../types';
+import { Criterion, AssessmentState } from '../data/types';
 import { LEVELS, CRITICAL_CRITERIA_CODES } from '../data/phcData';
 import { getCriterionScore, getEvidenceCompletion } from '../utils/scoreCalculator';
 import { faNum } from '../utils/jalali';

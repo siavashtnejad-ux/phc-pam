@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { AssessmentState } from './types';
-import { ALL_AXES, AXES_META } from './data/phcData';
-import { Header } from './components/Header';
-import { Toolbar } from './components/Toolbar';
-import { AxisNav } from './components/AxisNav';
-import { Overview } from './components/Overview';
-import { ComponentAccordion } from './components/ComponentAccordion';
-import { CompareView } from './components/CompareView';
-import { SavedModal } from './components/SavedModal';
-import { Toast } from './components/Toast';
+import { AssessmentState } from '../data/types';
+import { ALL_AXES, AXES_META } from '../data/phcData';
+import { Header } from './Header';
+import { Toolbar } from './Toolbar';
+import { AxisNav } from './AxisNav';
+import { Overview } from './Overview';
+import { ComponentAccordion } from './ComponentAccordion';
+import { CompareView } from './CompareView';
+import { SavedModal } from './SavedModal';
+import { Toast } from './Toast';
 
 const STORAGE_KEY = 'pamphc_current_v1';
 const SAVES_KEY = 'pamphc_saves_v1';

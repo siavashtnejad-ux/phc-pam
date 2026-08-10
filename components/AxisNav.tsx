@@ -1,6 +1,6 @@
 import React from 'react';
 import { AXES_META, ALL_AXES } from '../data/phcData';
-import { AssessmentState } from '../types';
+import { AssessmentState } from '../data/types';
 import { getAxisScorePct } from '../utils/scoreCalculator';
 import { faNum } from '../utils/jalali';
 import { LayoutDashboard, Lock, CheckCircle2 } from 'lucide-react';
